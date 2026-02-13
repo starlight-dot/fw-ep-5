@@ -1,0 +1,139 @@
+import React from "react";
+import {
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { fontFamily } from "../../Root";
+
+interface DefinitionProps {
+  visualData: {
+    term: string;
+    full?: string;
+    definition: string;
+  };
+  accentColor: string;
+}
+
+export const Definition: React.FC<DefinitionProps> = ({
+  visualData,
+  accentColor,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const termScale = spring({
+    frame,
+    fps,
+    config: { damping: 8, stiffness: 80, mass: 1.2 },
+  });
+
+  const underlineWidth = spring({
+    frame: frame - 12,
+    fps,
+    config: { damping: 15, stiffness: 100, mass: 1 },
+  });
+
+  const fullProgress = spring({
+    frame: frame - 20,
+    fps,
+    config: { damping: 20, stiffness: 100, mass: 1 },
+  });
+  const fullOpacity = interpolate(fullProgress, [0, 1], [0, 1]);
+  const fullY = interpolate(fullProgress, [0, 1], [15, 0]);
+
+  const defProgress = spring({
+    frame: frame - 35,
+    fps,
+    config: { damping: 20, stiffness: 100, mass: 1 },
+  });
+  const defOpacity = interpolate(defProgress, [0, 1], [0, 1]);
+  const defY = interpolate(defProgress, [0, 1], [20, 0]);
+
+  const defLines = visualData.definition.split("\n");
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        padding: "0 80px",
+      }}
+    >
+      <div
+        style={{
+          fontFamily,
+          fontSize: 120,
+          fontWeight: 800,
+          color: "#ffffff",
+          letterSpacing: "-0.02em",
+          transform: `scale(${termScale})`,
+          textAlign: "center",
+        }}
+      >
+        {visualData.term}
+      </div>
+
+      <div
+        style={{
+          width: interpolate(underlineWidth, [0, 1], [0, 200]),
+          height: 4,
+          backgroundColor: accentColor,
+          marginTop: 16,
+          marginBottom: 16,
+          borderRadius: 2,
+        }}
+      />
+
+      {visualData.full && (
+        <div
+          style={{
+            fontFamily,
+            fontSize: 36,
+            fontWeight: 400,
+            color: `${accentColor}cc`,
+            opacity: fullOpacity,
+            transform: `translateY(${fullY}px)`,
+            textAlign: "center",
+            marginBottom: 30,
+          }}
+        >
+          {visualData.full}
+        </div>
+      )}
+
+      <div
+        style={{
+          backgroundColor: "rgba(255,255,255,0.05)",
+          border: `1px solid ${accentColor}30`,
+          borderRadius: 16,
+          padding: "30px 50px",
+          maxWidth: 800,
+        }}
+      >
+        {defLines.map((line, i) => (
+          <div
+            key={i}
+            style={{
+              fontFamily,
+              fontSize: 40,
+              fontWeight: 500,
+              color: "rgba(255,255,255,0.85)",
+              lineHeight: 1.7,
+              textAlign: "center",
+              opacity: defOpacity,
+              transform: `translateY(${defY}px)`,
+            }}
+          >
+            {line}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,459 @@
+{
+  "title": "기대값이 높아도 나쁜 선택일 수 있다",
+  "author": "",
+  "scenes": [
+    {
+      "id": 1,
+      "type": "intro",
+      "title": "기대값이 높아도\n나쁜 선택일 수 있다",
+      "subtitle": "EV, ICM, 그리고 진짜 좋은 판단",
+      "narration": "기대값이 높아도 나쁜 선택일 수 있다. 이게 어떤 의미일지 오늘 알려드리겠습니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#3b82f6",
+      "audioDuration": 4.83
+    },
+    {
+      "id": 2,
+      "type": "content",
+      "title": "두 가지 선택지",
+      "narration": "지금 당신 앞에 두 가지 선택지가 놓여 있습니다. 에이, 지금 당장 확실하게 일억을 받는다. 비, 오십 퍼센트 확률로 삼억을 받거나, 오십 퍼센트 확률로 영원을 받는다. 어떤 걸 고르시겠습니까?",
+      "keywords": [
+        "A: 확실한 1억",
+        "B: 50% 확률 3억"
+      ],
+      "visual": "chart-comparison",
+      "visualData": {
+        "left": {
+          "label": "A: 확실한 1억",
+          "value": 100,
+          "displayValue": 100,
+          "unit": "%",
+          "color": "#3b82f6"
+        },
+        "right": {
+          "label": "B: 50% 확률 3억",
+          "value": 50,
+          "displayValue": 50,
+          "unit": "%",
+          "color": "#f59e0b"
+        }
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1e293b",
+      "accentColor": "#3b82f6",
+      "audioDuration": 14.26
+    },
+    {
+      "id": 3,
+      "type": "content",
+      "title": "EV만 보면 B가 맞다",
+      "narration": "이브이를 기반으로 판단하면 답은 명확합니다. 비의 기대값은 일억 오천만 원입니다. 에이보다 오천만 원이나 높죠. 합리적인 선택은 비여야 합니다. 그런데 실제로 이 질문을 던지면, 많은 사람이 에이를 고릅니다.",
+      "keywords": [
+        "EV",
+        "기대값",
+        "합리적 선택"
+      ],
+      "visual": "big-number",
+      "visualData": {
+        "number": 1.5,
+        "unit": "억",
+        "label": "B의 기대값",
+        "secondary": {
+          "number": 1,
+          "unit": "억",
+          "label": "A의 기대값"
+        },
+        "comparison": "<"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#f59e0b",
+      "audioDuration": 16.44
+    },
+    {
+      "id": 4,
+      "type": "content",
+      "title": "상황이 정답을 바꾼다",
+      "narration": "비합리적인 선택일까요? 꼭 그렇지는 않습니다. 지금 통장에 잔고가 얼마 없는 사람에게 일억은 인생이 바뀌는 돈입니다. 반면 비를 골랐다가 영원이 되면, 인생을 바꿀 기회 자체가 사라집니다. 기대값이 아무리 높아도, 잃었을 때 감당할 수 없다면 그건 좋은 선택이 아닐 수 있습니다.",
+      "keywords": [
+        "잔고 부족",
+        "감당 불가",
+        "기회 상실"
+      ],
+      "visual": "before-after",
+      "visualData": {
+        "before": {
+          "label": "잔고가 적은 사람",
+          "items": [
+            "1억 = 인생이 바뀌는 돈",
+            "0원 = 기회 자체가 사라짐"
+          ]
+        },
+        "after": {
+          "label": "자산 100억인 사람",
+          "items": [
+            "1억 = 있으나 마나",
+            "3억 노리는 게 합리적"
+          ]
+        }
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#60a5fa",
+      "audioDuration": 20.99
+    },
+    {
+      "id": 5,
+      "type": "content",
+      "title": "",
+      "narration": "반대의 경우도 생각해 봅시다. 이미 자산이 백억인 사람이라면? 일억은 있으나마나한 돈입니다. 이 사람에게는 비를 골라 삼억을 노리는 것이 합리적이죠. 영원이 되어도 인생에 타격이 없으니까요. 같은 선택지인데, 사람에 따라 정답이 달라집니다. 기대값만으로는 설명할 수 없는 영역이 있다는 뜻입니다.",
+      "keywords": [
+        "상황",
+        "맥락",
+        "개인차"
+      ],
+      "visual": "highlight",
+      "visualData": {
+        "text": "같은 선택지,\n다른 정답",
+        "sub": "기대값만으로는 설명할 수 없는 영역 존재"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#a78bfa",
+      "audioDuration": 23.41
+    },
+    {
+      "id": 6,
+      "type": "content",
+      "title": "포커와 ICM",
+      "narration": "이 개념을 가장 정교하게 다루는 분야가 있습니다. 포커입니다. 포커, 특히 토너먼트 포커에는 아이씨엠, 인디펜던트 칩 모델이라는 개념이 있습니다. 이름은 어려워 보이지만, 핵심은 방금 일억과 삼억의 선택에서 이야기한 것과 정확히 같습니다. 스택을 많이 쌓는 것보다, 상금을 최대화하는 것이 목적입니다.",
+      "keywords": [
+        "ICM",
+        "토너먼트 포커",
+        "상금 최대화"
+      ],
+      "visual": "definition",
+      "visualData": {
+        "term": "ICM",
+        "full": "Independent Chip Model",
+        "definition": "칩을 많이 쌓는 것이 아니라\n상금을 최대화하는 의사결정 모델"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#34d399",
+      "audioDuration": 25.45
+    },
+    {
+      "id": 7,
+      "type": "content",
+      "title": "토너먼트 상금 구조",
+      "narration": "구체적인 상황을 하나 봅시다. 토너먼트에서 네 명이 남아 있고, 상금 구조가 이렇다고 해 봅시다. 일뜽 오천만 원, 이등 삼천만 원, 삼등 이천만 원, 사등 천만 원. 나는 중간 정도의 스택을 가지고 있고, 한 명은 스택이 거의 바닥나서 탈락 직전입니다.",
+      "keywords": [
+        "4명 남음",
+        "상금 구조",
+        "숏스택"
+      ],
+      "visual": "chart-bar",
+      "visualData": {
+        "items": [
+          {
+            "label": "1등",
+            "value": 5000,
+            "color": "#f59e0b"
+          },
+          {
+            "label": "2등",
+            "value": 3000,
+            "color": "#3b82f6"
+          },
+          {
+            "label": "3등",
+            "value": 2000,
+            "color": "#60a5fa"
+          },
+          {
+            "label": "4등",
+            "value": 1000,
+            "color": "#94a3b8"
+          }
+        ],
+        "unit": "만원"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#f59e0b",
+      "audioDuration": 18.16
+    },
+    {
+      "id": 8,
+      "type": "content",
+      "title": "",
+      "narration": "이때 칩리더가 올인을 했습니다. 나는 꽤 좋은 프리미엄 핸드를 가지고 있어서, 콜하면 이길 확률이 상당히 높습니다. 순수하게 스택만 놓고 보면 콜이 맞죠. 이기면 스택이 크게 늘어나 일등을 노릴 수 있으니까요.",
+      "keywords": [
+        "칩리더 올인",
+        "프리미엄 핸드",
+        "콜 vs 폴드"
+      ],
+      "visual": "question",
+      "visualData": {
+        "question": "프리미엄 핸드를 들고 있다.\n콜할 것인가, 폴드할 것인가?",
+        "context": "칩리더의 올인 vs 나의 프리미엄 핸드"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#818cf8",
+      "audioDuration": 13.93
+    },
+    {
+      "id": 9,
+      "type": "content",
+      "title": "ICM이 말하는 진짜 답",
+      "narration": "하지만 아이씨엠 관점에서는 이야기가 완전히 달라집니다. 내가 아무것도 하지 않고 폴드만 해도, 스택이 바닥난 저 플레이어가 조만간 탈락할 가능성이 높습니다. 그가 탈락하면 나는 자동으로 최소 삼등이 되고, 상금이 한 단계 올라갑니다. 가만히 앉아만 있어도 천만 원이 더 들어오는 셈이죠.",
+      "keywords": [
+        "폴드",
+        "자동 승급",
+        "+1,000만원"
+      ],
+      "visual": "process-flow",
+      "visualData": {
+        "steps": [
+          "폴드",
+          "숏스택 탈락",
+          "자동 3등 확보",
+          "+1,000만원"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#34d399",
+      "audioDuration": 19.78
+    },
+    {
+      "id": 10,
+      "type": "content",
+      "title": "콜의 리스크",
+      "narration": "반대로 콜했다가 지면 어떻게 될까요? 상대는 칩리더입니다. 내 스택이 날아가고, 오히려 내가 사등으로 탈락할 수 있습니다. 가만히 있었으면 확보할 수 있던 상금을 스스로 걷어찬 꼴이 되는 겁니다.",
+      "keywords": [
+        "콜 실패",
+        "4등 탈락",
+        "상금 손실"
+      ],
+      "visual": "alert",
+      "visualData": {
+        "icon": "⚠️",
+        "title": "콜했다가 지면?",
+        "message": "가만히 있었으면 확보할 수 있던\n상금을 스스로 걷어찬 꼴"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1e293b",
+      "accentColor": "#ef4444",
+      "audioDuration": 14.63
+    },
+    {
+      "id": 11,
+      "type": "content",
+      "title": "세 가지 시나리오 정리",
+      "narration": "정리하면 이렇습니다. 콜해서 이기면, 스택이 크게 늘어나지만 이미 어느 정도 상금은 확보된 상태에서 일등과 이등의 차이를 더 벌리는 수준입니다. 콜해서 지면, 최하위 상금을 받고 끝납니다. 가만히 있었으면 얻을 수 있던 것들을 몽땅 잃죠. 폴드하면, 스택은 그대로지만 다른 사람이 탈락할 때마다 내 상금 기대값은 자동으로 올라갑니다.",
+      "keywords": [
+        "콜 승리",
+        "콜 패배",
+        "폴드"
+      ],
+      "visual": "pros-cons",
+      "visualData": {
+        "pros": {
+          "label": "폴드",
+          "items": [
+            "스택 유지",
+            "숏스택 탈락 시 자동 승급",
+            "리스크 제로"
+          ]
+        },
+        "cons": {
+          "label": "콜",
+          "items": [
+            "이기면 스택 증가",
+            "지면 4등 탈락",
+            "확보된 상금 날림"
+          ]
+        }
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#60a5fa",
+      "audioDuration": 26.38
+    },
+    {
+      "id": 12,
+      "type": "content",
+      "title": "핵심: 상황을 함께 봐야 한다",
+      "narration": "프리미엄 핸드를 들고 있는데도 폴드가 더 좋은 선택이 될 수 있습니다. 앞서 일억과 삼억의 선택에서, 기대값이 높은 비보다 확실한 에이가 더 나은 선택이 될 수 있었던 것과 같은 구조입니다. 아이씨엠의 사례를 통해 알 수 있는 건, 확률과 기대값 이외에 상황을 함께 고려해야 한다는 것입니다.",
+      "keywords": [
+        "확률",
+        "기대값",
+        "상황"
+      ],
+      "visual": "highlight",
+      "visualData": {
+        "text": "확률 + 기대값 + 상황",
+        "sub": "숫자만 보면 콜, 상황까지 보면 폴드"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#a78bfa",
+      "audioDuration": 21.5
+    },
+    {
+      "id": 13,
+      "type": "content",
+      "title": "인생에서의 올인",
+      "narration": "이 원리는 포커 테이블 위에서만 작동하는 게 아닙니다. 우리 인생의 중요한 선택들도 같은 구조를 가지고 있죠. 요즘처럼 불확실성이 큰 시대에는, 확신이 있다는 이유로 큰 베팅을 하는 사람이 정말 많습니다. 가장 대표적인 예가 전 재산을 하나의 자산에 몰아넣는 행동입니다. 주식이든, 코인이든, 부동산이든 마찬가지죠.",
+      "keywords": [
+        "올인",
+        "집중 투자",
+        "불확실성"
+      ],
+      "visual": "icon-grid",
+      "visualData": {
+        "items": [
+          {
+            "icon": "📈",
+            "label": "주식"
+          },
+          {
+            "icon": "🪙",
+            "label": "코인"
+          },
+          {
+            "icon": "🏠",
+            "label": "부동산"
+          },
+          {
+            "icon": "⚠️",
+            "label": "전 재산 올인"
+          }
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 23.55
+    },
+    {
+      "id": 14,
+      "type": "content",
+      "title": "틀렸을 때의 무게",
+      "narration": "오를 수도 있습니다. 실제로 오르는 경우도 많죠. 하지만 문제는 틀렸을 때입니다. 전 재산을 넣었는데 반토막이 나면, 단순히 돈을 잃는 것으로 끝나지 않습니다. 생활이 무너지고, 판단력이 흐려지고, 회복할 시간과 기회마저 잃습니다. 토너먼트에서 프리미엄 핸드를 들고도 무리하게 콜했다가, 가만히 앉아 있었으면 확보할 수 있던 상금까지 날리는 것과 같습니다.",
+      "keywords": [
+        "반토막",
+        "생활 붕괴",
+        "회복 불가"
+      ],
+      "visual": "cause-effect",
+      "visualData": {
+        "cause": "전 재산 올인 실패",
+        "effects": [
+          "생활 무너짐",
+          "판단력 상실",
+          "회복 기회 소멸"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#ef4444",
+      "audioDuration": 27.68
+    },
+    {
+      "id": 15,
+      "type": "content",
+      "title": "진짜 중요한 질문",
+      "narration": "사람은 보통 이렇게 생각합니다. 이게 성공하면 크게 번다. 하지만 더 중요한 질문은 이것입니다. 이게 틀리면 나는 어디까지 무너지는가.",
+      "keywords": [
+        "성공 시",
+        "실패 시"
+      ],
+      "visual": "question",
+      "visualData": {
+        "question": "이게 틀리면,\n나는 어디까지 무너지는가?",
+        "context": "성공보다 중요한 질문"
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 8.59
+    },
+    {
+      "id": 16,
+      "type": "content",
+      "title": "같은 기회, 다른 무게",
+      "narration": "같은 투자 기회라도 전 재산의 절반을 넣는 것과 여유 자금의 일부를 넣는 것은 완전히 다른 선택입니다. 같은 이직이라도, 육개월치 생활비가 있는 사람과 다음 달 월세가 걱정인 사람에게는 완전히 다른 무게를 가집니다. 확률은 같아도 상황이 다르면 정답도 달라집니다.",
+      "keywords": [
+        "투자",
+        "이직",
+        "상황에 따른 무게"
+      ],
+      "visual": "before-after",
+      "visualData": {
+        "before": {
+          "label": "전 재산의 절반",
+          "items": [
+            "실패 시 생활 붕괴",
+            "회복 기간 수년",
+            "리스크 감당 불가"
+          ]
+        },
+        "after": {
+          "label": "여유 자금의 일부",
+          "items": [
+            "실패해도 생활 유지",
+            "빠른 회복 가능",
+            "리스크 감당 가능"
+          ]
+        }
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#60a5fa",
+      "audioDuration": 20.81
+    },
+    {
+      "id": 17,
+      "type": "content",
+      "title": "좋은 판단의 조건",
+      "narration": "좋은 판단은 확률을 잘 계산하는 데서 끝나지 않습니다. 내가 지금 어떤 상황에 놓여 있는지, 이 판을 잃었을 때 나에게 무엇이 남는지를 함께 보는 것입니다. 기대값이 높아도 나쁜 선택일 수 있습니다. 숫자가 아니라 상황을 보십시오.",
+      "keywords": [
+        "확률 계산",
+        "상황 파악",
+        "리스크 평가"
+      ],
+      "visual": "checklist",
+      "visualData": {
+        "items": [
+          "확률을 계산했는가",
+          "내 상황을 파악했는가",
+          "잃었을 때 감당할 수 있는가",
+          "회복할 시간과 기회가 있는가"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#34d399",
+      "audioDuration": 17.46
+    },
+    {
+      "id": 99,
+      "type": "outro",
+      "title": "감사합니다",
+      "narration": "지금까지 기대값과 ICM, 그리고 좋은 판단에 대해 얘기해봤습니다. 다음 프레임워크는 어떤 주제로 하면 좋을지 댓글로 알려주세요 감사합니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#3b82f6",
+      "audioDuration": 10.22
+    }
+  ]
+}
