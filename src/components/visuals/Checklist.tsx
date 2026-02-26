@@ -10,6 +10,8 @@ import { fontFamily } from "../../Root";
 interface ChecklistProps {
   visualData: {
     items: string[];
+    bottomText?: string;
+    bottomTextFrame?: number;
   };
   accentColor: string;
 }
@@ -101,6 +103,32 @@ export const Checklist: React.FC<ChecklistProps> = ({ visualData, accentColor })
           </div>
         );
       })}
+      {visualData.bottomText && (() => {
+        const btDelay = visualData.bottomTextFrame ?? (15 + visualData.items.length * 15 + 20);
+        const btProgress = spring({
+          frame: frame - btDelay,
+          fps,
+          config: { damping: 14, stiffness: 80, mass: 1 },
+        });
+        const btOpacity = interpolate(btProgress, [0, 1], [0, 1]);
+        const btY = interpolate(btProgress, [0, 1], [20, 0]);
+        return (
+          <div
+            style={{
+              fontFamily,
+              fontSize: 56,
+              fontWeight: 800,
+              color: "#f59e0b",
+              textAlign: "center",
+              marginTop: 100,
+              opacity: btOpacity,
+              transform: `translateY(${btY}px)`,
+            }}
+          >
+            {visualData.bottomText}
+          </div>
+        );
+      })()}
     </div>
   );
 };

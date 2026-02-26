@@ -11,6 +11,7 @@ interface CauseEffectProps {
   visualData: {
     cause: string;
     effects: string[];
+    causeColor?: string;
   };
   accentColor: string;
 }
@@ -33,8 +34,10 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
     fps,
     config: { damping: 15, stiffness: 100, mass: 1 },
   });
-  const arrowWidth = interpolate(arrowProgress, [0, 1], [0, 120]);
+  const arrowWidth = interpolate(arrowProgress, [0, 1], [0, 200]);
   const arrowOpacity = interpolate(arrowProgress, [0, 1], [0, 1]);
+
+  const causeColor = visualData.causeColor || accentColor;
 
   return (
     <div
@@ -45,41 +48,49 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
         width: "100%",
         height: "100%",
         padding: "20px 40px",
-        gap: 30,
+        gap: 130,
       }}
     >
       {/* Cause */}
       <div
         style={{
-          backgroundColor: `${accentColor}15`,
-          border: `2px solid ${accentColor}50`,
-          borderRadius: 20,
-          padding: "35px 40px",
-          maxWidth: 350,
-          textAlign: "center",
+          display: "flex",
+          flexDirection: "column",
+          gap: 22,
           transform: `scale(${causeScale})`,
         }}
       >
         <div
           style={{
             fontFamily,
-            fontSize: 36,
+            fontSize: 42,
             fontWeight: 700,
-            color: accentColor,
-            marginBottom: 6,
+            color: causeColor,
+            textAlign: "center",
           }}
         >
           원인
         </div>
         <div
           style={{
-            fontFamily,
-            fontSize: 32,
-            fontWeight: 600,
-            color: "rgba(255,255,255,0.9)",
+            backgroundColor: `${causeColor}15`,
+            border: `2px solid ${causeColor}50`,
+            borderRadius: 20,
+            padding: "50px 55px",
+            maxWidth: 450,
+            textAlign: "center",
           }}
         >
-          {visualData.cause}
+          <div
+            style={{
+              fontFamily,
+              fontSize: 40,
+              fontWeight: 600,
+              color: "rgba(255,255,255,0.9)",
+            }}
+          >
+            {visualData.cause}
+          </div>
         </div>
       </div>
 
@@ -89,6 +100,7 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
           display: "flex",
           alignItems: "center",
           opacity: arrowOpacity,
+          marginTop: 95,
         }}
       >
         <div
@@ -115,9 +127,21 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: 16,
+          gap: 22,
         }}
       >
+        <div
+          style={{
+            fontFamily,
+            fontSize: 42,
+            fontWeight: 700,
+            color: accentColor,
+            textAlign: "center",
+            opacity: arrowOpacity,
+          }}
+        >
+          결과
+        </div>
         {visualData.effects.map((effect, i) => {
           const effectDelay = 30 + i * 10;
           const effectProgress = spring({
@@ -135,7 +159,7 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
                 backgroundColor: `${accentColor}10`,
                 border: `1px solid ${accentColor}30`,
                 borderRadius: 14,
-                padding: "18px 30px",
+                padding: "24px 40px",
                 transform: `translateX(${effectX}px)`,
                 opacity: effectOpacity,
               }}
@@ -143,7 +167,7 @@ export const CauseEffect: React.FC<CauseEffectProps> = ({
               <div
                 style={{
                   fontFamily,
-                  fontSize: 28,
+                  fontSize: 36,
                   fontWeight: 600,
                   color: "rgba(255,255,255,0.9)",
                   textAlign: "center",

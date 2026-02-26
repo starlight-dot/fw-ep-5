@@ -42,7 +42,7 @@ export const ChartBar: React.FC<ChartBarProps> = ({
       }}
     >
       {visualData.items.map((item, i) => {
-        const barDelay = 8 + i * 6;
+        const barDelay = 8 + i * 20;
         const barProgress = spring({
           frame: frame - barDelay,
           fps,

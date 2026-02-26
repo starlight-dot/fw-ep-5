@@ -53,7 +53,8 @@ export const MainComposition: React.FC<CompositionProps> = ({ scenes }) => {
   return (
     <TransitionSeries>
       {scenes.map((scene, i) => {
-        const duration = Math.ceil(((scene.audioDuration || 4) + 0.5) * fps);
+        const buffer = scene.type === "intro" ? 1.0 : 0.6;
+        const duration = Math.ceil(((scene.audioDuration || 4) + buffer) * fps);
 
         return (
           <React.Fragment key={scene.id}>

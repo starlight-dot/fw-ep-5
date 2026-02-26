@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Body -->
+  <circle cx="100" cy="55" r="35" fill="#94a3b8"/>
+  <!-- Sad eyes -->
+  <circle cx="87" cy="50" r="4" fill="#1e293b"/>
+  <circle cx="113" cy="50" r="4" fill="#1e293b"/>
+  <!-- Sad mouth -->
+  <path d="M85 70 Q100 60 115 70" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Tear -->
+  <path d="M120 52 Q122 62 118 65" stroke="#60a5fa" stroke-width="2.5" fill="#60a5fa" opacity="0.7"/>
+  <!-- Body/shirt -->
+  <path d="M55 110 Q60 85 100 85 Q140 85 145 110 L150 170 L50 170 Z" fill="#64748b"/>
+  <!-- Patches on shirt -->
+  <rect x="70" y="120" width="15" height="15" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="115" y="135" width="12" height="12" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Empty pockets turned out -->
+  <path d="M60 145 L50 155 L55 160" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M140 145 L150 155 L145 160" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Arms drooping -->
+  <path d="M55 110 Q30 130 40 170" stroke="#94a3b8" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M145 110 Q170 130 160 170" stroke="#94a3b8" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>

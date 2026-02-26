@@ -13,7 +13,7 @@ import io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
 
-from elevenlabs import ElevenLabs
+import requests
 
 API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 if not API_KEY:
@@ -52,8 +52,7 @@ def main():
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    client = ElevenLabs(api_key=API_KEY)
-    print("✅ ElevenLabs 연결 완료 (Jake 보이스)\n")
+    print("✅ ElevenLabs 연결 준비 완료 (Jake 보이스, 1.2x 속도)\n")
 
     with open(SCENES_JSON, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -74,17 +73,23 @@ def main():
         print(f"[{success_count + fail_count + 1}/{total}] scene_{scene_id} - {narration[:50]}...")
 
         try:
-            audio = client.text_to_speech.convert(
-                voice_id=VOICE_ID,
-                text=narration,
-                model_id="eleven_multilingual_v2",
-                output_format="mp3_44100_128",
-            )
+            url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
+            headers = {
+                "xi-api-key": API_KEY,
+                "Content-Type": "application/json",
+            }
+            payload = {
+                "text": narration,
+                "model_id": "eleven_multilingual_v2",
+                "output_format": "mp3_44100_128",
+                "speed": 1.4,
+            }
+            resp = requests.post(url, headers=headers, json=payload, timeout=60)
+            resp.raise_for_status()
 
             # Save mp3
             with open(output_path, "wb") as f:
-                for chunk in audio:
-                    f.write(chunk)
+                f.write(resp.content)
 
             # Convert mp3 to wav for Remotion
             subprocess.run(

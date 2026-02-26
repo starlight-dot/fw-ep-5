@@ -12,6 +12,7 @@ interface DefinitionProps {
     term: string;
     full?: string;
     definition: string;
+    decorations?: string[];
   };
   accentColor: string;
 }
@@ -65,18 +66,56 @@ export const Definition: React.FC<DefinitionProps> = ({
         padding: "0 80px",
       }}
     >
-      <div
-        style={{
-          fontFamily,
-          fontSize: 120,
-          fontWeight: 800,
-          color: "#ffffff",
-          letterSpacing: "-0.02em",
-          transform: `scale(${termScale})`,
-          textAlign: "center",
-        }}
-      >
-        {visualData.term}
+      <div style={{ position: "relative" }}>
+        {visualData.decorations?.map((emoji, i) => {
+          const positions = [
+            { top: -30, left: -100 },
+            { top: -40, right: -100 },
+            { top: 20, left: -140 },
+            { top: 30, right: -130 },
+            { bottom: -30, left: -80 },
+            { bottom: -20, right: -90 },
+          ];
+          const pos = positions[i % positions.length];
+          const decoDelay = 10 + i * 5;
+          const decoProgress = spring({
+            frame: frame - decoDelay,
+            fps,
+            config: { damping: 10, stiffness: 80, mass: 0.8 },
+          });
+          const decoScale = interpolate(decoProgress, [0, 1], [0, 1]);
+          const decoOpacity = interpolate(decoProgress, [0, 1], [0, 0.8]);
+          const floatY = Math.sin((frame + i * 25) * 0.05) * 8;
+          const floatX = Math.cos((frame + i * 15) * 0.04) * 5;
+
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                fontSize: 40 + (i % 3) * 6,
+                ...pos,
+                transform: `scale(${decoScale}) translate(${floatX}px, ${floatY}px)`,
+                opacity: decoOpacity,
+              }}
+            >
+              {emoji}
+            </div>
+          );
+        })}
+        <div
+          style={{
+            fontFamily,
+            fontSize: 120,
+            fontWeight: 800,
+            color: "#ffffff",
+            letterSpacing: "-0.02em",
+            transform: `scale(${termScale})`,
+            textAlign: "center",
+          }}
+        >
+          {visualData.term}
+        </div>
       </div>
 
       <div
@@ -121,7 +160,7 @@ export const Definition: React.FC<DefinitionProps> = ({
             key={i}
             style={{
               fontFamily,
-              fontSize: 40,
+              fontSize: 32,
               fontWeight: 500,
               color: "rgba(255,255,255,0.85)",
               lineHeight: 1.7,

@@ -12,10 +12,12 @@ interface ProsConsProps {
     pros: {
       label: string;
       items: string[];
+      color?: string;
     };
     cons: {
       label: string;
       items: string[];
+      color?: string;
     };
   };
   accentColor: string;
@@ -28,8 +30,8 @@ export const ProsCons: React.FC<ProsConsProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const prosColor = "#34d399";
-  const consColor = "#ef4444";
+  const prosColor = visualData.pros.color ?? "#34d399";
+  const consColor = visualData.cons.color ?? "#ef4444";
 
   const leftSlide = spring({
     frame,
@@ -119,7 +121,7 @@ export const ProsCons: React.FC<ProsConsProps> = ({
         width: "100%",
         height: "100%",
         alignItems: "center",
-        padding: "20px 40px",
+        padding: "20px 200px",
       }}
     >
       <div
@@ -135,7 +137,7 @@ export const ProsCons: React.FC<ProsConsProps> = ({
       <div
         style={{
           fontFamily,
-          fontSize: 36,
+          fontSize: 52,
           fontWeight: 800,
           color: "rgba(255,255,255,0.4)",
         }}

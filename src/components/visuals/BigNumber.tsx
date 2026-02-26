@@ -16,6 +16,8 @@ interface BigNumberProps {
       number: number;
       unit: string;
       label: string;
+      showCheck?: boolean;
+      checkFrame?: number;
     };
     comparison?: string;
   };
@@ -107,6 +109,68 @@ export const BigNumber: React.FC<BigNumberProps> = ({
             transform: `scale(${secProgress})`,
           }}
         >
+          {sec.showCheck && (() => {
+            const checkDelay = sec.checkFrame ?? 450;
+            const drawProgress = interpolate(
+              frame,
+              [checkDelay, checkDelay + 8],
+              [0, 1],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+            );
+            const strokeDash = 120;
+            const strokeOffset = strokeDash * (1 - drawProgress);
+            const bounceProgress = spring({
+              frame: frame - (checkDelay + 6),
+              fps,
+              config: { damping: 6, stiffness: 150, mass: 0.6 },
+            });
+            const bounceScale = interpolate(bounceProgress, [0, 1], [0.8, 1]);
+            return (
+              <div
+                style={{
+                  marginBottom: 10,
+                  transform: `scale(${bounceScale})`,
+                  opacity: drawProgress > 0 ? 1 : 0,
+                }}
+              >
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                  <path
+                    d="M20,58 C26,65 34,73 48,87 C51,80 58,68 68,54 C78,40 88,34 100,28"
+                    stroke="#ef4444"
+                    strokeWidth="12"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeDasharray={strokeDash}
+                    strokeDashoffset={strokeOffset}
+                    style={{ filter: "drop-shadow(0 0 6px rgba(239,68,68,0.6))" }}
+                  />
+                  <path
+                    d="M24,62 C30,69 37,77 50,90 C53,83 59,71 67,57 C77,43 86,37 97,32"
+                    stroke="#ef4444"
+                    strokeWidth="8"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.5"
+                    strokeDasharray={strokeDash}
+                    strokeDashoffset={strokeOffset}
+                  />
+                  <path
+                    d="M18,60 C25,67 32,75 46,85 C49,79 56,66 66,52 C76,38 85,32 98,26"
+                    stroke="#ef4444"
+                    strokeWidth="5"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.3"
+                    strokeDasharray={strokeDash}
+                    strokeDashoffset={strokeOffset}
+                  />
+                </svg>
+              </div>
+            );
+          })()}
           <div
             style={{
               fontFamily,

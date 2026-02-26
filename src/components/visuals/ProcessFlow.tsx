@@ -9,7 +9,10 @@ import { fontFamily } from "../../Root";
 
 interface ProcessFlowProps {
   visualData: {
-    steps: (string | { text: string; color: string })[];
+    steps: (string | { text: string; color: string; connector?: string })[];
+    blinkFrames?: number[];
+    blinkCount?: number;
+    blinkInterval?: number;
   };
   accentColor: string;
 }
@@ -58,6 +61,25 @@ export const ProcessFlow: React.FC<ProcessFlowProps> = ({ visualData, accentColo
         const bgAlpha = Math.round(0x18 + (0x40 - 0x18) * (i / Math.max(total - 1, 1))).toString(16).padStart(2, "0");
         const borderAlpha = Math.round(0x30 + (0xFF - 0x30) * (i / Math.max(total - 1, 1))).toString(16).padStart(2, "0");
 
+        // Blink effect
+        let blink = 0;
+        const blinkStart = visualData.blinkFrames?.[i];
+        const blinkCount = visualData.blinkCount ?? 3;
+        const blinkInterval = visualData.blinkInterval ?? 30;
+        if (blinkStart !== undefined) {
+          for (let b = 0; b < blinkCount; b++) {
+            const t = frame - (blinkStart + b * blinkInterval);
+            if (t >= 0 && t < 20) {
+              blink = Math.max(blink, interpolate(t, [0, 6, 14, 20], [0, 1, 1, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }));
+            }
+          }
+        }
+        const blinkBorder = blink > 0 ? `2px solid rgba(255,255,255,${0.3 + blink * 0.7})` : `2px solid ${stepColor}${borderAlpha}`;
+        const blinkShadow = blink > 0 ? `0 0 ${20 + blink * 30}px ${stepColor}88` : "none";
+
         return (
           <React.Fragment key={i}>
             <div
@@ -71,8 +93,9 @@ export const ProcessFlow: React.FC<ProcessFlowProps> = ({ visualData, accentColo
                 padding: "38px 34px",
                 borderRadius: 16,
                 backgroundColor: `${stepColor}${bgAlpha}`,
-                border: `2px solid ${stepColor}${borderAlpha}`,
-                transform: `scale(${scale})`,
+                border: blinkBorder,
+                boxShadow: blinkShadow,
+                transform: `scale(${scale + blink * 0.05})`,
                 opacity,
                 textAlign: "center",
               }}
@@ -102,25 +125,42 @@ export const ProcessFlow: React.FC<ProcessFlowProps> = ({ visualData, accentColo
                 </div>
               )}
             </div>
-            {i < steps.length - 1 && (
-              <div
-                style={{
-                  opacity: arrowOpacity,
-                  transform: `translateX(${arrowX}px)`,
-                }}
-              >
-                <svg width="32" height="24" viewBox="0 0 32 24">
-                  <path
-                    d="M2 12h24M20 4l8 8-8 8"
-                    stroke="rgba(255,255,255,0.5)"
-                    strokeWidth="3"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-            )}
+            {i < steps.length - 1 && (() => {
+              const nextStep = steps[i + 1];
+              const connector = typeof nextStep === "object" && nextStep.connector;
+              return connector === "=" ? (
+                <div
+                  style={{
+                    opacity: arrowOpacity,
+                    transform: `translateX(${arrowX}px)`,
+                    fontFamily,
+                    fontSize: 48,
+                    fontWeight: 800,
+                    color: "rgba(255,255,255,0.5)",
+                  }}
+                >
+                  =
+                </div>
+              ) : (
+                <div
+                  style={{
+                    opacity: arrowOpacity,
+                    transform: `translateX(${arrowX}px)`,
+                  }}
+                >
+                  <svg width="32" height="24" viewBox="0 0 32 24">
+                    <path
+                      d="M2 12h24M20 4l8 8-8 8"
+                      stroke="rgba(255,255,255,0.5)"
+                      strokeWidth="3"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              );
+            })()}
           </React.Fragment>
         );
       })}
