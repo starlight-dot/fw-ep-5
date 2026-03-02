@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ffmpeg:*)",
+      "Bash(npm install:*)",
+      "Bash(python:*)",
+      "Bash(npx remotion:*)",
+      "Bash(start:*)",
+      "Bash(explorer C:\\\\project\\\\ep5\\\\src\\\\data\\\\scripts:*)",
+      "Bash(gh repo:*)"
+    ]
+  }
+}

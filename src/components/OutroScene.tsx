@@ -1,9 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   Img,
-  Sequence,
   interpolate,
   spring,
   staticFile,
@@ -41,10 +39,6 @@ export const OutroScene: React.FC<OutroSceneProps> = ({ scene }) => {
       backgroundColor={scene.backgroundColor}
       accentColor={scene.accentColor}
     >
-      {scene.audioDuration && (
-        <Audio src={staticFile(`audio/scene_${scene.id}.wav`)} playbackRate={1.0} />
-      )}
-
       <AbsoluteFill
         style={{
           justifyContent: "center",

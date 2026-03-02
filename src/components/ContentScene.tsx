@@ -1,9 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
   interpolate,
@@ -121,10 +119,6 @@ export const ContentScene: React.FC<ContentSceneProps> = ({
       sceneIndex={sceneIndex}
       totalScenes={totalScenes}
     >
-      {scene.audioDuration && (
-        <Audio src={staticFile(`audio/scene_${scene.id}.wav`)} playbackRate={1.0} />
-      )}
-
       {isLayoutB ? (
         <LayoutB scene={scene} fps={fps} />
       ) : (

@@ -1,11 +1,8 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
-  Sequence,
   interpolate,
   spring,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -49,10 +46,6 @@ export const IntroScene: React.FC<IntroSceneProps> = ({ scene }) => {
       backgroundColor={scene.backgroundColor}
       accentColor={scene.accentColor}
     >
-      {scene.audioDuration && (
-        <Audio src={staticFile(`audio/scene_${scene.id}.wav`)} playbackRate={0.9} />
-      )}
-
       <AbsoluteFill
         style={{
           justifyContent: "center",
