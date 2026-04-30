@@ -1,0 +1,292 @@
+{
+  "title": "포커플레이어에게 사랑이란?",
+  "author": "",
+  "scenes": [
+    {
+      "id": 1,
+      "type": "intro",
+      "title": "포커플레이어에게\n사랑이란?",
+      "subtitle": "서랍에 넣어두되, 버리지는 말자",
+      "narration": "오늘은 포커 테이블 위에서 감정을 어떻게 다뤄야 하는지, 그 얘기를 사랑이라는 감정에서 시작해보려고 합니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 8.12
+    },
+    {
+      "id": 2,
+      "type": "content",
+      "title": "사랑의 역사",
+      "narration": "우리가 당연하게 느끼는 사랑이라는 감정, 정말 본능일까요? 11세기 프랑스 프로방스, 트루바두르라 불리는 음유시인들이 노래한 궁정식 사랑. 이게 오늘날 로맨틱 사랑의 강력한 원형입니다. 그런데 들여다보면 황당합니다. 기사가 노래한 사랑의 대상은 거의 예외 없이, 이미 결혼한 귀부인이었습니다. 궁정식 사랑의 본질은, 불륜이었던 겁니다. 셰익스피어는 이 사랑을 숭고함으로 올려세웠고, 헐리우드는 이를 대량 복제해 우리 무의식에 각인시켰습니다. 수백 년에 걸쳐, 감정의 문법이 만들어진 겁니다.",
+      "keywords": [
+        "궁정식 사랑",
+        "트루바두르"
+      ],
+      "visual": "timeline",
+      "visualData": {
+        "events": [
+          {
+            "year": "중세 11세기",
+            "label": "궁정식 사랑",
+            "icon": "⚔️",
+            "description": "⚠️ 본질은 불륜"
+          },
+          {
+            "year": "16세기",
+            "label": "사랑의 숭고화",
+            "icon": "🎭",
+            "description": "로미오와 줄리엣"
+          },
+          {
+            "year": "20세기~",
+            "label": "감정의 각인",
+            "icon": "🎬",
+            "description": "헐리우드의 대량 복제"
+          }
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#e8b84a",
+      "audioDuration": 36.84
+    },
+    {
+      "id": 3,
+      "type": "content",
+      "title": "감정의 규칙은 포커 테이블 위에서도 작동한다",
+      "narration": "이 얘기가 포커랑 무슨 상관이냐고요? 헐리우드가 사랑의 규칙을 심어놓았듯, 포커 테이블에도 똑같은 방식으로 감정의 규칙이 심어져 있습니다. 배드빗을 당하면 분노해야 한다. 큰 팟 앞에서는 긴장해야 한다. 연패하면 자책해야 한다. 누가 가르쳐준 게 아닙니다. 감정이 먼저 온 게 아니라, 규칙이 먼저 있었던 겁니다.",
+      "keywords": [],
+      "visual": "poker-connection",
+      "visualData": {
+        "connections": [
+          {
+            "from": "🎬 헐리우드의 서사",
+            "to": "🃏 포커 테이블"
+          }
+        ],
+        "emotions": [
+          {
+            "label": "배드빗",
+            "arrow": "→",
+            "emoji": "🔥",
+            "result": "분노해야 한다"
+          },
+          {
+            "label": "큰 팟",
+            "arrow": "→",
+            "emoji": "😨",
+            "result": "긴장해야 한다"
+          },
+          {
+            "label": "연패",
+            "arrow": "→",
+            "emoji": "😞",
+            "result": "자책해야 한다"
+          }
+        ],
+        "bottomText": "감정이 먼저 온 게 아니라, 규칙이 먼저 있었다"
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 23.16
+    },
+    {
+      "id": 4,
+      "type": "content",
+      "title": "리버에서 말도 안 되는 역전패를 당하는 순간",
+      "subtitle": "",
+      "narration": "리버에서 말도 안 되는 역전패를 당하는 순간, 머리가 하얘집니다. 이건 말이 안 돼라는 문장이 자동으로 떠오르고, 이후 핸드에서 평소라면 절대 안 할 콜을 하거나, 절대 안 할 블러프를 집어넣게 됩니다. 감정이 생긴 게 문제가 아닙니다. 감정이 의사결정 권한을 가져간 게 문제입니다.",
+      "keywords": [],
+      "visual": "emotion-hijack",
+      "visualData": {},
+      "transition": "scaleIn",
+      "backgroundColor": "#1e293b",
+      "accentColor": "#ef4444",
+      "audioDuration": 21.48
+    },
+    {
+      "id": 5,
+      "type": "content",
+      "title": "감정이라는 포장 🎁",
+      "subtitle": "",
+      "narration": "사랑의 서사가 비합리적인 선택에 숭고함이라는 면죄부를 주듯, 테이블 위의 감정도 나쁜 플레이에 그럴싸한 이유를 붙여줍니다. 분노는 무모함을 용기로 포장하고, 두려움은 소극적인 플레이를 안전으로 포장하고, 자기혐오는 다음 실수를 위한 연료가 됩니다. 냉정한 확률의 세계에서, 이 포장은 치명적인 독입니다.",
+      "keywords": [],
+      "visual": "emotion-wrapper",
+      "visualData": {},
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#a78bfa",
+      "audioDuration": 22.84
+    },
+    {
+      "id": 6,
+      "type": "content",
+      "title": "",
+      "narration": "그렇다면 감정을 아예 꺼버리면 될까요? 그것도 답이 아닙니다. 감정을 억누르고 기계적인 판단만 반복하다 보면, 어느 순간 감정을 통제하는 게 아니라 아예 잃어가고 있다는 느낌이 옵니다. 테이블 위의 무미건조함이 일상까지 번질 때, 삶은 효율적일지 몰라도 색을 잃게 됩니다. 감정은 우리가 살아있음을 증명하는 지표입니다. 문제는 감정의 존재가 아닙니다. 감정이 판단의 자리를 빼앗는 그 순간이 문제입니다.",
+      "keywords": [],
+      "visual": "question",
+      "visualData": {
+        "question": "감정을 완전히\n꺼버리면?",
+        "characters": [
+          {
+            "emoji": "🤖",
+            "text": "효율적이지만\n채도를 잃은 삶",
+            "color": "#60a5fa"
+          },
+          {
+            "emoji": "❤️",
+            "text": "살아있음을\n증명하는 지표",
+            "color": "#ec4899"
+          }
+        ]
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#60a5fa",
+      "audioDuration": 26.84
+    },
+    {
+      "id": 7,
+      "type": "content",
+      "title": "서랍에 넣되",
+      "subtitle": "비우지는 마라",
+      "narration": "핵심은 이겁니다. 감정을 잃는 것과, 감정에 영향받지 않도록 훈련하는 것은 완전히 다른 이야기입니다. 승부의 순간에 평정심을 유지하는 건 실력이지만, 삶의 모든 순간에 무감각해지는 건 자아가 조금씩 닳는 일입니다. 필요할 때 감정을 서랍에 넣어두는 법을 배우는 것. 서랍을 아예 비워버리는 게 아닙니다.",
+      "keywords": [],
+      "visual": "highlight",
+      "visualData": {
+        "text": "서랍에 넣어두는 법을\n배우는 것이지",
+        "secondText": "서랍을 비워버리는 게\n되어서는 안 된다",
+        "secondDelay": 150,
+        "highlightColor": "#f59e0b",
+        "decorations": [
+          "🗄️",
+          "❤️"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 21.96
+    },
+    {
+      "id": 8,
+      "type": "content",
+      "title": "시스템이 필요하다",
+      "narration": "의지력만으로는 무너집니다. 필요한 건 시스템입니다. 시스템은 감정을 부정하지 않습니다. 감정이 끼어들 자리를 줄여줄 뿐입니다. 세션 전 한도를 정하고, 세션 중 신호가 오면 쉬고, 세션 후엔 감정을 한 줄로 기록한다. 이 루틴이 쌓일수록, 감정이 끼어들 틈은 좁아집니다.",
+      "keywords": [],
+      "visual": "conclusion-cards",
+      "visualData": {
+        "cards": [
+          {
+            "icon": "📋",
+            "title": "세션 전",
+            "description": "손실·시간 한도\n미리 적어둔다"
+          },
+          {
+            "icon": "⏸️",
+            "title": "세션 중",
+            "description": "신체 신호 감지 시\n자동 5분 휴식"
+          },
+          {
+            "icon": "📝",
+            "title": "세션 후",
+            "description": "결과 말고 판단을 리뷰\n감정 기록 한 줄"
+          }
+        ],
+        "mainText": "시스템이 감정을 관리한다",
+        "highlightWord": "시스템",
+        "highlightColor": "#34d399",
+        "subText": "시스템이 확고할수록, 감정이 끼어들 틈은 좁아진다"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0a1628",
+      "accentColor": "#34d399",
+      "audioDuration": 20.76
+    },
+    {
+      "id": 9,
+      "type": "content",
+      "title": "시스템과 직관",
+      "narration": "다만 시스템에 완전히 지배당해서도 안 됩니다. GTO를 벗어나 익스플로잇이 필요한 순간이 있듯, 시스템의 틀을 벗어나 예외적인 판단이 필요한 순간도 있습니다. 여기서 말하는 직관은 감정의 충동이 아닙니다. 시스템이 오랫동안 쌓아온 경험의 압축입니다. 시스템은 기본값, 직관은 예외값. 반대로 살면 무너집니다. 직관을 기본으로 쓰면 감정이 끼어들고, 시스템을 예외로 쓰면 통제는 사라집니다.",
+      "keywords": [],
+      "visual": "definition",
+      "visualData": {
+        "term": "균형",
+        "full": "Balance",
+        "definition": "시스템 = 기본값\n직관 = 예외값\n\n반대로 살면 무너진다",
+        "decorations": [
+          "⚙️",
+          "💡",
+          "⚖️"
+        ]
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#1e293b",
+      "accentColor": "#3b82f6",
+      "audioDuration": 29.4
+    },
+    {
+      "id": 10,
+      "type": "content",
+      "title": "테이블 밖에서",
+      "subtitle": "감정의 근육을 써라",
+      "narration": "테이블 밖에서는 의도적으로 감정의 근육을 써야 합니다. 영화, 음악, 문학. 그 감정의 근육도 쓰지 않으면 위축됩니다. 테이블 위에서는 냉혹한 기계, 테이블 밖에서는 다시 인간으로. 그 스위치를 확보해두는 것, 그게 오래 살아남는 방법입니다.",
+      "keywords": [],
+      "visual": "highlight",
+      "visualData": {
+        "text": "테이블 위 → 냉혹한 기계",
+        "secondText": "테이블 밖 → 뜨거운 인간",
+        "secondDelay": 120,
+        "highlightColor": "#ec4899",
+        "decorations": [
+          "🎬",
+          "🎵",
+          "📚",
+          "🃏"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#ec4899",
+      "audioDuration": 19.72
+    },
+    {
+      "id": 11,
+      "type": "content",
+      "title": "결론",
+      "narration": "결국 포커 플레이어에게 감정은 제거의 대상이 아닙니다. 적재적소에 써야 할 에너지원입니다. 시스템이 당신의 전부가 되어버린 날, 당신은 승부에서는 이기되, 삶에서는 지게 될 겁니다.",
+      "keywords": [],
+      "visual": "highlight",
+      "visualData": {
+        "text": "시스템이 당신의 전부가\n되어버린 날",
+        "secondText": "승부에서 이기되\n삶에서 지게 될 것이다",
+        "secondDelay": 100,
+        "highlightColor": "#f59e0b",
+        "decorations": [
+          "🃏",
+          "❤️",
+          "⚖️"
+        ]
+      },
+      "transition": "fadeIn",
+      "backgroundColor": "#0a1628",
+      "accentColor": "#f59e0b",
+      "audioDuration": 15.0
+    },
+    {
+      "id": 99,
+      "type": "outro",
+      "title": "감사합니다",
+      "narration": "오늘 이야기가 도움이 되셨다면 좋아요와 구독 부탁드립니다. 다음 영상에서 뵙겠습니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#3b82f6",
+      "audioDuration": 6.28
+    }
+  ]
+}

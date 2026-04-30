@@ -1,0 +1,284 @@
+{
+  "title": "핸드레인지가 얼마나 중요한지 이보다 더 잘 설명할 수 없다",
+  "author": "",
+  "scenes": [
+    {
+      "id": 1,
+      "type": "intro",
+      "title": "핸드레인지의 중요성,\n이보다 잘 설명할 수 없다",
+      "subtitle": "결혼 스토리로 배우는 핸드 선택의 본질",
+      "narration": "오늘은 포커의 핸드레인지가 얼마나 중요한지, 결혼 스토리를 통해 설명드려보겠습니다. 이건 포커뿐만 아니라 인생에도 그대로 적용되는 이야기이니 집중해서 봐주세요.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 11.88
+    },
+    {
+      "id": 2,
+      "type": "content",
+      "title": "기준이 없을 때 생기는 일",
+      "narration": "여기 한 사람이 있습니다. 이 사람은 심심하고 외로워서 딱히 내 스타일도 아닌 사람을 만나기 시작합니다. 성격도, 가치관도, 맞는 게 없지만 대안도 없고, 만나다 보니 덜컥 아이가 생기고, 결국 결혼까지 하게 됩니다. 당연하게도 결혼 생활은 순탄치 않습니다. 작은 갈등이 큰 싸움이 되고, 결국 이혼에 이르게 됩니다.",
+      "keywords": ["기준 없는 만남", "이혼"],
+      "visual": "timeline",
+      "visualData": {
+        "events": [
+          { "icon": "💑", "year": "심심함", "label": "기준 없는 만남", "description": "", "color": "#94a3b8" },
+          { "icon": "🍼", "year": "당황", "label": "덜컥 임신", "description": "", "color": "#eab308" },
+          { "icon": "💍", "year": "갈등", "label": "얼떨결 결혼", "description": "", "color": "#f97316" },
+          { "icon": "💔", "year": "파국", "label": "예견된 이혼", "description": "", "color": "#ef4444" }
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#ef4444",
+      "audioDuration": 24.12
+    },
+    {
+      "id": 3,
+      "type": "content",
+      "title": "",
+      "narration": "근데 이런 스토리, 주변에 한 명씩은 있지 않나요? 이유는 단순합니다. 처음에 기준 없이 들어갔기 때문입니다. 이후에 벌어지는 모든 일들은 그 첫 판단 하나의 후속 비용입니다.",
+      "keywords": ["첫 판단", "후속 비용"],
+      "visual": "highlight",
+      "visualData": {
+        "text": "처음에 기준 없이\n들어갔기 때문이다",
+        "titleText": "왜 이렇게 흔한 스토리일까",
+        "questionMark": "?",
+        "titleHoldFrames": 150,
+        "mainTextDelay": 180,
+        "secondText": "모든 결과는 첫 판단의 후속 비용",
+        "secondDelay": 220,
+        "highlightColor": "#f59e0b",
+        "decorations": []
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 13.4
+    },
+    {
+      "id": 4,
+      "type": "content",
+      "title": "포커판에서도 똑같은 일이 벌어진다",
+      "narration": "근데 이건 포커에서도 똑같은 일이 벌어집니다. 카드가 안 들어옵니다. 폴드만 세 바퀴째, 슬슬 지루해집니다. 그러다보면 원래 접어야 할 핸드로 그냥 들어갑니다. 플랍이 어중간하게 걸리고, 이미 팟에 돈이 들어갔으니 쉽게 못 빠집니다. 턴에서 상대가 밀어붙이고, 결국 올인까지 끌려가 스택 전부를 잃게 됩니다. 처음에 들어가지 않았다면 일어나지 않았을 일입니다. 결혼 스토리와 구조가 정확히 똑같습니다.",
+      "keywords": ["지루함", "올인"],
+      "visual": "timeline",
+      "visualData": {
+        "events": [
+          { "icon": "😴", "year": "지루함", "label": "세 바퀴 폴드", "description": "", "color": "#38bdf8" },
+          { "icon": "🃏", "year": "충동", "label": "약한 핸드 참여", "description": "", "color": "#a78bfa" },
+          { "icon": "😰", "year": "압박", "label": "팟커밋", "description": "", "color": "#f472b6" },
+          { "icon": "💸", "year": "올인", "label": "스택 전멸", "description": "", "color": "#dc2626" }
+        ]
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#ef4444",
+      "audioDuration": 29.48
+    },
+    {
+      "id": 6,
+      "type": "content",
+      "title": "핸드레인지란",
+      "narration": "핸드레인지란, 어떤 핸드로 게임에 참여할지 미리 정해둔 기준선입니다. 포지션별로, 상황별로, 수학적 통계로 도출된 값이 있습니다. 지킨다고 무조건 이기는 건 아닙니다. 하지만 지키지 않으면, 불리한 판에 엮여서 쿨러를 맞고 올인당하게 됩니다.",
+      "keywords": ["기준", "포지션"],
+      "visual": "definition",
+      "visualData": {
+        "term": "핸드레인지",
+        "full": "Hand Range · 미리 정해둔 참여 기준",
+        "definition": "어떤 핸드로 게임에 들어갈지\n미리 정해둔 기준",
+        "decorations": ["🎯", "📊", "♠️"]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#60a5fa",
+      "audioDuration": 19.24
+    },
+    {
+      "id": 7,
+      "type": "content",
+      "title": "너무 좁아도, 너무 넓어도 죽는다",
+      "narration": "그렇다고 기준을 극단적으로 높이라는 말은 아닙니다. 장원영, 박보검같은 수준만 만나겠다고 버티면 평생 연애를 못 할 수도 있습니다. 포커도 똑같습니다. 에어라인이나 킹스만 기다리다간 블라인드에 조용히 녹아서 죽습니다.",
+      "keywords": ["너무 좁음", "블라인드"],
+      "visual": "highlight",
+      "visualData": {
+        "text": "답은 그 사이 어딘가",
+        "bubbles": {
+          "left": "AA, KK만\n기다림",
+          "right": "아무 핸드나\n참여"
+        },
+        "highlightColor": "#f59e0b"
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 16.28
+    },
+    {
+      "id": 8,
+      "type": "content",
+      "title": "최선만 찾다가 망하는 사람",
+      "narration": "경영학에서 모든 선택지를 비교해서 최선을 찾으려는 사람을 맥시마이저라고 부릅니다. 그런데 노벨 경제학상을 받은 허버트 사이먼은 이게 비현실적이라고 말합니다. 인간의 시간과 정보는 유한하기 때문입니다.",
+      "keywords": ["Maximizer", "허버트 사이먼"],
+      "visual": "definition",
+      "visualData": {
+        "term": "Maximizer",
+        "full": "최선만 찾는 사람",
+        "definition": "모든 선택지를 비교해 최선을 찾는다\n시간·정보의 유한성 때문에 비현실적",
+        "decorations": ["🔍", "⏳", "❌"]
+      },
+      "transition": "slideRight",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#a78bfa",
+      "audioDuration": 16.12
+    },
+    {
+      "id": 9,
+      "type": "content",
+      "title": "사이먼의 해답",
+      "narration": "그래서 사이먼이 제안한 개념이 Satisficing입니다. Satisfy와 Suffice를 합친 말인데, 베스트를 찾으려 하지 말고, 충분히 괜찮은 기준선을 먼저 세운 다음, 그 기준을 넘는 사람이 나타나면 그때 선택하라는 겁니다.",
+      "keywords": ["Satisficing", "기준선"],
+      "visual": "definition",
+      "visualData": {
+        "term": "Satisficing",
+        "full": "Satisfy + Suffice",
+        "definition": "베스트를 찾지 말고\n충분히 괜찮은 기준선을 설정하라",
+        "decorations": ["✨", "✅", "💡"]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#34d399",
+      "audioDuration": 16.68
+    },
+    {
+      "id": 10,
+      "type": "content",
+      "title": "",
+      "narration": "포커로 번역하면, 이게 정확히 핸드레인지입니다. 포지션별로 참여할 수 있는 기준선을 미리 정해두고, 그 안에 드는 패가 오면 참여하는 것입니다.",
+      "keywords": [],
+      "visual": "highlight",
+      "visualData": {
+        "text": "Satisficing\n= 핸드레인지",
+        "secondText": "참여 기준선을 미리 설정",
+        "secondDelay": 100,
+        "highlightColor": "#e8b84a",
+        "decorations": ["🎯", "♠️", "✨"]
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#e8b84a",
+      "audioDuration": 11.08
+    },
+    {
+      "id": 11,
+      "type": "content",
+      "title": "수학이 말하는 최적의 타이밍",
+      "narration": "수학에는 Optimal Stopping, 최적 멈춤 이론이라는 게 있습니다. 가장 유명한 버전이 비서 문제입니다. 후보를 한 명씩 면접하고, 즉시 채용 여부를 결정해야 합니다. 한 번 지나친 후보는 돌아오지 않습니다. 수학적으로 가장 좋은 전략은, 전체의 37%까지는 그냥 탐색만 합니다. 그 이후부터, 지금까지 본 사람 중 제일 나은 기준을 넘는 사람이 나오면 바로 선택하는 겁니다.",
+      "keywords": ["37%", "비서 문제"],
+      "visual": "alert",
+      "visualData": {
+        "icon": "🎯",
+        "title": "37% 규칙",
+        "message": "처음 37%까지는 탐색만\n이후 최고보다 나으면 즉시 선택\n너무 기다리면 좋은 후보는 지나가 버린다"
+      },
+      "transition": "fadeIn",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#60a5fa",
+      "audioDuration": 26.76
+    },
+    {
+      "id": 12,
+      "type": "content",
+      "title": "시간은 공짜가 아니다",
+      "narration": "포커 테이블에서 시간은 공짜가 아닙니다. 매 핸드마다 블라인드가 빠져나가고, 토너먼트라면 블라인드는 계속 올라갑니다. 연애도 마찬가지입니다. 나이는 먹고, 주변은 하나둘 빠지고, 선택지는 점점 좁아집니다. 기다리기만 한다고 더 좋은 사람이 오는 게 아닙니다.",
+      "keywords": ["블라인드", "나이"],
+      "visual": "highlight",
+      "visualData": {
+        "text": "기다릴수록\n카드는 사라진다",
+        "secondText": "Blinds Up · 시간은 공짜가 아니다",
+        "secondDelay": 110,
+        "highlightColor": "#ef4444",
+        "decorations": ["⏰", "📉", "💸", "⏳"]
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#1e1e30",
+      "accentColor": "#ef4444",
+      "audioDuration": 19.32
+    },
+    {
+      "id": 13,
+      "type": "content",
+      "title": "핸드레인지의 본질",
+      "narration": "결국 이 두 가지가 핸드레인지의 본질입니다. Satisficing은 기준선을 설정하는 원리고, Optimal Stopping은 그 안에서 빠르게 결정하는 원리입니다. 기준은 갖되, 그 기준 안에 들어오면 망설이지 말라는 겁니다.",
+      "keywords": ["기준", "결단"],
+      "visual": "conclusion-cards",
+      "visualData": {
+        "cards": [
+          { "icon": "🎯", "title": "Satisficing", "description": "참여 기준선을\n미리 설정하라" },
+          { "icon": "⏱️", "title": "Optimal Stopping", "description": "기준 안에 오면\n빨리 결정하라" }
+        ],
+        "mainText": "기준 + 결단",
+        "highlightWord": "결단",
+        "highlightColor": "#e8b84a",
+        "subText": "망설이지 말라. 기준 안에 들어오면 즉시 참여."
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 15.56
+    },
+    {
+      "id": 14,
+      "type": "content",
+      "title": "초보일수록 좁게 가야 하는 이유",
+      "narration": "초보자일수록 레인지를 좁게 가져가야 합니다. 실력 차이는 프리플랍이 아니라 포스트플랍에서 나옵니다. 레인지가 좁으면 외울 상황이 줄고, 집중도가 올라가고, 판단의 질이 올라가고, 결과적으로 돈을 덜 잃게 됩니다. 이게 선순환입니다.",
+      "keywords": ["좁은 레인지", "선순환"],
+      "visual": "timeline",
+      "visualData": {
+        "events": [
+          { "icon": "🎯", "year": "Step 1", "label": "좁힌 레인지", "description": "상황 감소" },
+          { "icon": "🧠", "year": "Step 2", "label": "깊은 집중", "description": "한 판에 몰입" },
+          { "icon": "📈", "year": "Step 3", "label": "판단 질↑", "description": "정확도" },
+          { "icon": "💰", "year": "Step 4", "label": "덜 잃음", "description": "선순환" }
+        ]
+      },
+      "transition": "slideRight",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#34d399",
+      "audioDuration": 17.24
+    },
+    {
+      "id": 15,
+      "type": "content",
+      "title": "답은 그 사이 어딘가에",
+      "narration": "연애든 포커든, 심심하다고 아무 패나 들고 들어가면 감당 못 할 판이 벌어지게 됩니다. 그렇다고 최고의 패만 기다리면 블라인드에 녹아서 죽습니다. 답은 그 사이 어딘가에 있습니다. 허버트 사이먼이 60년 전에 이미 말해줬으니 참고해서 포커든 연애든 결혼이든 좋은 의사 결정을 하시길 바랍니다.",
+      "keywords": [],
+      "visual": "highlight",
+      "visualData": {
+        "text": "답은 그 사이 어딘가",
+        "secondText": "허버트 사이먼이 60년 전에 이미 말해줬다",
+        "secondDelay": 120,
+        "highlightColor": "#e8b84a",
+        "decorations": ["♠️", "♥️", "♦️", "♣️", "✨", "🎯"]
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 21.56
+    },
+    {
+      "id": 99,
+      "type": "outro",
+      "title": "감사합니다",
+      "narration": "오늘은 포커의 핸드레인지가 왜 중요한지, 결혼과 인생에 빗대어 얘기해봤습니다. 다음 시간엔 어떤 주제를 다루면 좋을지 댓글로 알려주세요. 감사합니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#e8b84a",
+      "audioDuration": 11.08
+    }
+  ]
+}

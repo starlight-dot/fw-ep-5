@@ -1,0 +1,85 @@
+'sox'��(��) ���� �Ǵ� �ܺ� ����, ������ �� �ִ� ���α׷�, �Ǵ�
+��ġ ������ �ƴմϴ�.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Qwen3-TTS 모델 로딩 중...
+  모델 로딩 중...
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+  Qwen3-TTS 모델 로딩 중: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<?, ?it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+  모델 로딩 완료!
+  GPU: NVIDIA GeForce RTX 4060
+  출력 경로: public/audio/trump_lag
+
+[1/19] scene_1 - 안녕하세요. 오늘은 트럼프에게서 배우는, 빅스택 LAG 운영법을 살펴보겠습니다. 세계 정치...
+  [OK] 535,724 bytes, 11.16s
+[2/19] scene_2 - 세계에서 가장 큰 칩스택을 가진 남자가 있습니다. 바로 미국 대통령, 도널드 트럼프. 이 ...
+  [OK] 1,403,564 bytes, 29.24s
+[3/19] scene_3 - 트럼프의 플레이를 분류하는 건, 어렵지 않습니다. 먼저, 루즈합니다. 즉, 참여하는 팟이 ...
+  [OK] 1,200,044 bytes, 25.0s
+[4/19] scene_4 - 두 번째는, 어그레시브합니다. 팟에 들어가면 리드를 잡으려 합니다. 콜하고 기다리는 법이 ...
+  [OK] 915,884 bytes, 19.08s
+[5/19] scene_5 - 랙은, 가장 수익성 높은 동시에 가장 위험한 스타일입니다. 잘 하면 테이블을 지배하지만, ...
+  [OK] 681,644 bytes, 14.2s
+[6/19] scene_6 - 빅스택 랙의 본질은, 상대가 풀스택을 걸고 싸우기 부담스럽게 만드는 것. 캐나다를 봅시다....
+  [OK] 1,422,764 bytes, 29.64s
+[7/19] scene_7 - 25퍼센트 관세. 경제 합리성? 그런 거 없습니다. 상대의 의사결정을 마비시키기 위한, 의...
+  [OK] 1,491,884 bytes, 31.08s
+[8/19] scene_8 - 한 가지, 확실히 배울 점이 있습니다. 바로 테이블 이미지 관리. 트럼프는 의도적으로 "이...
+  [OK] 1,568,684 bytes, 32.68s
+[9/19] scene_9 - 예를 들면, 가끔 말도 안 되는 핸드를 쇼다운까지 가져가는 사람이 있습니다. 72 오프수트...
+  [OK] 2,340,524 bytes, 48.76s
+[10/19] scene_10 - 포커에서 가장 중요한 것. 포지션입니다. 정보를 더 많이 가진 쪽이 이깁니다. 트럼프는 포...
+  [OK] 1,898,924 bytes, 39.56s
+[11/19] scene_11 - 그리고 트럼프에겐, 항상 SNS라는 무기가 있습니다. 트루스소셜에 올리는 한마디로, 시장을...
+  [OK] 808,364 bytes, 16.84s
+[12/19] scene_12 - 여기서부터는, 반면교사입니다. 랙의 치명적인 약점들을 살펴봅시다. 첫째, 멀티웨이. 헤즈업...
+  [OK] 1,726,124 bytes, 35.96s
+[13/19] scene_13 - 둘째, 팟 컨트롤의 부재. 좋은 랙 플레이어는, 팟을 키울 때와 줄일 때를 압니다. 트럼프...
+  [OK] 1,388,204 bytes, 28.92s
+[14/19] scene_14 - 셋째, 틸트. 랙은, 틸트에 매우 취약합니다. 무시나 조롱, 일종의 배드빗을 당하면, 감정...
+  [OK] 938,924 bytes, 19.56s
+[15/19] scene_15 - 두 번의 임기를 비교할 수 있습니다. 1기 초반은, 딥스택. 칩이 넘치니까 마음껏 랙을 돌...
+  [OK] 1,630,124 bytes, 33.96s
+[16/19] scene_16 - 이제 우리가 가져갈 교훈을 정리합시다. 배울 점 첫째, 오버벳의 위력. 빅스택일 때, 적절...
+  [OK] 1,249,964 bytes, 26.04s
+[17/19] scene_17 - 반면교사 첫째, 멀티웨이에서는 기어를 바꿔라. 헤즈업 전략을 풀링에 그대로 가져가면, 죽습...
+  [OK] 1,203,884 bytes, 25.08s
+[18/19] scene_18 - 둘 다 칩을 앞으로 밀어내는, 똑같은 동작이기 때문입니다. 차이는 오직, 내 머릿속에서만 ...
+  [OK] 746,924 bytes, 15.56s
+[19/19] scene_19 - 트럼프는, 역대급 빅스택 랙입니다. 하지만 그가 치고 있는 게임은, 캐시게임이 아닙니다. ...
+  [OK] 1,380,524 bytes, 28.76s
+
+==================================================
+TTS 생성 완료: 19개 성공, 0개 실패
+scenes.json audioDuration 업데이트 완료
+==================================================

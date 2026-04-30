@@ -7,7 +7,7 @@
 ## 필수 파일 (이 파일들을 프로젝트 폴더에 넣으면 된다)
 
 1. **CLAUDE.md** (이 파일) — Claude Code가 읽는 자동화 지침서
-2. **tts_elevenlabs.py** — ElevenLabs API 기반 음성 생성 스크립트 (scenes.json → wav 파일)
+2. **tts_qwen.py** — Qwen3-TTS (gatsby-tts 엔진) 기반 음성 생성 스크립트 (scenes.json → wav 파일)
 
 ---
 
@@ -50,11 +50,12 @@ ffmpeg -version
 ```
 - 없으면: Mac `brew install ffmpeg` / Ubuntu `sudo apt install -y ffmpeg` / Windows `winget install Gyan.FFmpeg`
 
-#### 0-4. TTS 설정 (ElevenLabs API)
-- ELEVENLABS_API_KEY 환경변수 확인 (.env 파일 또는 시스템 환경변수)
-- 없으면 → .env 파일에 `ELEVENLABS_API_KEY=sk_xxx...` 형태로 API 키 설정 안내
-- `pip install elevenlabs` (미설치 시 자동 설치)
-- 테스트: 짧은 문장으로 API 연결 확인
+#### 0-4. TTS 설정 (Qwen3-TTS · gatsby-tts 엔진)
+- gatsby-tts 경로 확인: `C:\project\gatsby-tts` (tts_qwen.py가 이 경로를 sys.path에 추가해서 사용)
+- 레퍼런스 보이스 확인: `C:\project\gatsby-tts\voices\Jake\reference.wav`
+- 필요 패키지: `numpy`, `soundfile`, `torch`, `transformers` (gatsby-tts 의존성)
+- 모델: `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (최초 실행 시 HuggingFace에서 다운로드)
+- GPU 권장. CPU에서도 동작하지만 매우 느림.
 - 실패하면 → TTS 없이 진행. 사용자에게 안내.
 
 #### 0-5. 한국어 폰트 확인
@@ -83,7 +84,7 @@ print('폰트:', fonts[:3] if fonts else 'sans-serif 사용')
 ```
 ✅ 환경 확인 완료
 - Node.js / npm / ffmpeg / Python: 버전 표시
-- ElevenLabs API: ✅ 연결 확인 (또는 "❌ API 키 없음 → 음성 없이 진행")
+- Qwen3-TTS (gatsby-tts): ✅ 엔진/레퍼런스 확인 (또는 "❌ 경로 없음 → 음성 없이 진행")
 - 한국어 폰트: 발견된 폰트명
 - OS: Windows / macOS / Linux
 → 영상 생성을 시작합니다.
@@ -305,10 +306,10 @@ TTS 엔진에 관계없이 narration의 영문/숫자/기호를 한글로 변환
 ### Step 3: TTS 음성 생성
 
 ```bash
-python tts_elevenlabs.py
+python tts_qwen.py
 ```
-- 이 스크립트가 scenes.json → ElevenLabs API → mp3 → wav 변환 → audioDuration 업데이트를 **전부 자동**으로 처리한다.
-- ELEVENLABS_API_KEY가 없으면 → 음성 없이 진행. narration 글자 수 기반 예상 시간 사용 (한국어 초당 4~5글자).
+- 이 스크립트가 scenes.json → Qwen3-TTS (Jake 레퍼런스) → wav → audioDuration 업데이트를 **전부 자동**으로 처리한다.
+- gatsby-tts 경로 또는 레퍼런스 오디오가 없으면 → 음성 없이 진행. narration 글자 수 기반 예상 시간 사용 (한국어 초당 4~5글자).
 - Remotion 오디오: `<Audio src={staticFile("audio/scene_1.wav")} />`. Studio에서 안 나오면 화면 클릭 후 재생.
 
 ---
@@ -451,7 +452,7 @@ npx remotion render src/index.ts MainComposition out/presentation.mp4 --codec h2
 
 ## 반복 작업 시
 
-새 대본 → scenes.json 새로 생성 + `python tts_elevenlabs.py` 재실행. 컴포넌트 재사용.
+새 대본 → scenes.json 새로 생성 + `python tts_qwen.py` 재실행. 컴포넌트 재사용.
 
 ## 수정 요청 대응
 

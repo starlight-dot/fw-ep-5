@@ -46,12 +46,13 @@ export const OutroScene: React.FC<OutroSceneProps> = ({ scene }) => {
         }}
       >
         <Img
-          src={staticFile("jake.png")}
+          src={staticFile("jake_따봉.png")}
           style={{
-            width: 260,
-            height: 260,
+            width: 400,
+            height: 400,
             borderRadius: "50%",
             objectFit: "cover",
+            objectPosition: "center 20%",
             marginBottom: 30,
             border: "4px solid #60a5fa",
             boxShadow: "0 0 30px rgba(59,130,246,0.3)",

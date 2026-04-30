@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Back card (A♥) tilted left -->
+  <g transform="translate(30, 20) rotate(-8, 60, 80)">
+    <rect x="0" y="0" width="120" height="160" rx="10" fill="#f8f8f0" stroke="#ccc" stroke-width="2"/>
+    <text x="12" y="32" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#dc2626">A</text>
+    <text x="12" y="54" font-family="Georgia, serif" font-size="20" fill="#dc2626">♥</text>
+    <text x="60" y="95" font-family="Georgia, serif" font-size="48" fill="#dc2626" text-anchor="middle">♥</text>
+    <text x="108" y="152" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#dc2626" text-anchor="end" transform="rotate(180, 108, 140)">A</text>
+  </g>
+  <!-- Front card (A♠) tilted right -->
+  <g transform="translate(50, 15) rotate(6, 60, 80)">
+    <rect x="0" y="0" width="120" height="160" rx="10" fill="#ffffff" stroke="#aaa" stroke-width="2"/>
+    <filter id="shadow1"><feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.25"/></filter>
+    <rect x="0" y="0" width="120" height="160" rx="10" fill="#ffffff" stroke="#999" stroke-width="1.5" filter="url(#shadow1)"/>
+    <text x="12" y="32" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#1a1a2e">A</text>
+    <text x="12" y="54" font-family="Georgia, serif" font-size="20" fill="#1a1a2e">♠</text>
+    <text x="60" y="95" font-family="Georgia, serif" font-size="48" fill="#1a1a2e" text-anchor="middle">♠</text>
+    <text x="108" y="152" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#1a1a2e" text-anchor="end" transform="rotate(180, 108, 140)">A</text>
+  </g>
+</svg>

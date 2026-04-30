@@ -1,0 +1,23 @@
+'sox'��(��) ���� �Ǵ� �ܺ� ����, ������ �� �ִ� ���α׷�, �Ǵ�
+��ġ ������ �ƴմϴ�.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Qwen3-TTS 모델 로딩 중...
+  모델 로딩 중...
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+  Qwen3-TTS 모델 로딩 중: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<?, ?it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+  모델 로딩 완료!
+scene_4 생성 중 - 두 번째는, 어그레시브합니다. 파세 들어가면 리드를 잡으려 합니다. 콜하고 기다리는 법이 없고, 항상 레이즈...
+[OK] 950,444 bytes, 19.8s

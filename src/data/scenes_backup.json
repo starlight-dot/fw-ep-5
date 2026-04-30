@@ -1,0 +1,375 @@
+{
+  "title": "포커 고수들은 왜 연애도 잘할까?",
+  "author": "",
+  "scenes": [
+    {
+      "id": 1,
+      "type": "intro",
+      "title": "밸류벳과 블러프를 알면\n연애가 보인다",
+      "subtitle": "협상의 주도권을 쥐는 3가지 법칙",
+      "narration": "포커는 잘 치는데 연애는 왜 이렇게 어려울까요? 오늘은 포커의 핵심 개념 세 가지로 연애 협상의 주도권을 쥐는 법을 알려드리겠습니다.",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#ef4444",
+      "audioDuration": 10.76
+    },
+    {
+      "id": 2,
+      "type": "content",
+      "title": "",
+      "narration": "협상 테이블에서 가장 먼저 마주치는 질문이 있습니다. 누가 먼저 조건을 꺼내야 하는가? 먼저 말하면 약점을 보이는 것 같고, 기다리면 주도권을 빼앗기는 것 같고.. 하지만 포커를 깊이 공부한 사람들은 이 질문에 꽤 명확한 답을 갖고 있습니다.",
+      "keywords": [
+        "협상",
+        "주도권"
+      ],
+      "visual": "question",
+      "visualData": {
+        "question": "누가 먼저\n조건을 꺼내야 하는가?",
+        "backgroundImage": "협상.jpg",
+        "characters": [
+          {
+            "emoji": "🤔",
+            "text": "먼저 말했다가\n약점을 보이는 거 아닌가..",
+            "color": "#60a5fa"
+          },
+          {
+            "emoji": "😵‍💫",
+            "text": "기다리면\n주도권을 뺏길 거 같은데..",
+            "color": "#f472b6"
+          }
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#a78bfa",
+      "audioDuration": 17.24
+    },
+    {
+      "id": 3,
+      "type": "content",
+      "title": "AK vs 77 올인",
+      "narration": "에이스킹 대 칠파켓 올인 상황. 카드를 펼치면 승률은 딱 오 대 오, 사실상 반반입니다. 그런데 포커에는 폴드 에퀴티라는 개념이 있습니다. 내가 먼저 에이스킹으로 올인을 밀면, 상대는 생각합니다. 저게 에어라인이나 킹파켓이면 어떡하지? 그 불확실성 하나만으로도 상대가 폴드를 선택할 수 있습니다. 반대로 내가 수동적으로 기다리기만 하면? 그 가능성은 완전히 사라지죠. 먼저 움직였을 때의 기댓값은 실제 승률 더하기 폴드 에퀴티가 됩니다.",
+      "keywords": [
+        "Fold Equity",
+        "기댓값"
+      ],
+      "visual": "fold-equity-combo",
+      "visualData": {
+        "leftLabel": "AK",
+        "rightLabel": "77",
+        "leftValue": 50,
+        "rightValue": 50,
+        "leftColor": "#3b82f6",
+        "rightColor": "#ef4444",
+        "formula": "기댓값 = 실제 승률 + Fold Equity",
+        "passiveLabel": "수동적 대기",
+        "passiveValue": 50,
+        "activeLabel": "선제 올인",
+        "activeValue": 70,
+        "bonusLabel": "Fold Equity",
+        "bonusValue": 20,
+        "bonusColor": "#f59e0b",
+        "bottomText": "",
+        "bottomStartSec": 10
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#3b82f6",
+      "audioDuration": 33.32
+    },
+    {
+      "id": 4,
+      "type": "content",
+      "title": "연애에서의 Fold Equity",
+      "subtitle": "여자친구에게 신경 쓰이는 남자가 있는 상황",
+      "narration": "연애에서도 똑같이 작동합니다. 여자친구 주변에 신경 쓰이는 남자가 있는 상황입니다. 남자친구가 먼저 말을 꺼냅니다. 나 너 그 남자랑 연락하는 거 싫어. 여자친구는 걔는 그냥 오래 알고 지낸 친형제 같은 사이야. 내 인간관계도 존중해 줘.라고 받아칩니다. 그러자 남자친구가 한 발 더 나아갑니다. 난 받아들일 수 없어. 계속 그 남자랑 연락하면 나도 너 계속 만나기 어려워. 이 순간 여자친구는 생각합니다. 저 말이 진심일까, 아닐까? 이 불확실성 자체가 협상의 주도권을 남자친구 쪽으로 넘겨줍니다. 폴드 에퀴티가 생기는 원리는 단 하나, 상대가 내 패의 강도를 모른다는 것입니다.",
+      "keywords": [
+        "Fold Equity",
+        "불확실성"
+      ],
+      "visual": "dialogue",
+      "visualData": {
+        "backgroundImage": "싸움.avif",
+        "messages": [
+          {
+            "speaker": "남",
+            "color": "#3b82f6",
+            "text": "나 너 그 남자랑 연락하는 거 싫어."
+          },
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "아냐, 걔는 나랑 오래 알고 지낸 친형제 같은 사이야.\n내 인간관계도 존중해 줘."
+          },
+          {
+            "speaker": "남",
+            "color": "#3b82f6",
+            "text": "난 받아들일 수 없어.\n계속 그남자랑 연락하면 나도 너 계속 만나기 어려워."
+          }
+        ],
+        "messageInterval": 250,
+        "bottomText": "",
+        "bottomTextStartFrame": 999,
+        "highlightText": "저 말이 진심일까?",
+        "highlightSub": "불확실성은 협상의 주도권을 넘겨준다",
+        "highlightColor": "#f59e0b",
+        "highlightStartSec": 25
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#60a5fa",
+      "audioDuration": 38.36
+    },
+    {
+      "id": 5,
+      "type": "content",
+      "title": "예외: AA을 쥔 상대",
+      "subtitle": "여자친구가 관계에 미련이 없다면?",
+      "narration": "단, 예외가 있습니다. 상대가 이미 에어라인을 쥐고 있는 경우입니다. 앞선 상황에서 여자친구가 사실 이 관계에 크게 미련이 없었다면 어떻게 될까요. 남자친구가 계속 그 남자랑 연락하면 만나기 어려워라고 올인을 밀었는데, 여자친구가 너가 그렇게 생각한다면, 우리 그냥 그만 만나자라고 콜을 해버립니다. 당황한 남자친구가 미안해, 내가 잘못했어라고 수습하려 하지만, 여자친구는 너는 내가 생각했던 사람이 아닌 것 같아. 더 이상 시간 낭비하고 싶지 않아라며 끝을 냅니다. 올인이 콜을 당한 순간, 폴드 에퀴티를 과신했던 패가 그대로 드러나버립니다. 상대의 패를 먼저 읽는 것, 그게 진짜 실력입니다.",
+      "keywords": [
+        "AA",
+        "역전"
+      ],
+      "visual": "dialogue",
+      "visualData": {
+        "messages": [
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "그래 너가 그렇게 생각한다면,\n우리 그냥 그만 만나자."
+          },
+          {
+            "speaker": "남",
+            "color": "#3b82f6",
+            "text": "미안해, 내가 잘못했어.\n내가 이해해볼게ㅠㅠ"
+          },
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "아냐, 너는 내가 생각했던 사람이 아닌 것 같아.\n더이상 시간 낭비 하지말자."
+          }
+        ],
+        "messageInterval": 140,
+        "messageDelaysSec": [
+          0.5,
+          21.5,
+          25.5
+        ],
+        "bottomText": "",
+        "bottomTextStartFrame": 999,
+        "reversal": true,
+        "highlightText": "상대의 패를 먼저 읽는 것, 그게 진짜 실력이다",
+        "highlightColor": "#ef4444",
+        "highlightStartSec": 37.5
+      },
+      "transition": "slideLeft",
+      "backgroundColor": "#1e293b",
+      "accentColor": "#ef4444",
+      "audioDuration": 41.16
+    },
+    {
+      "id": 6,
+      "type": "content",
+      "title": "베팅 사이즈의 기술",
+      "subtitle": "얼마나 크게 제시해야할까?",
+      "narration": "먼저 제시하는 것이 유리하다는 걸 알았다면, 다음 질문은 얼마나 크게 제시하느냐 입니다. 포커에서 베팅의 목적은 두 가지입니다. 상대를 폴드시켜 지금 팟을 가져오거나, 상대가 콜하게 만들어 팟을 더 키우거나. 내가 팔 대 이로 유리한 상황인데, 처음부터 올인을 외쳐서 상대를 도망가게 만드는 건 하수입니다. 베팅 사이즈가 너무 크면 상대의 콜 레인지가 줄어들고, 내 기댓값은 오히려 낮아집니다. 최적의 베팅 사이즈는 딱 이 지점입니다. 폴드하기엔 아깝고, 콜하기엔 살짝 부담스러운 그 경계선.",
+      "keywords": [
+        "Value Bet",
+        "베팅 사이즈"
+      ],
+      "visual": "value-bet-chart",
+      "visualData": {
+        "optimal": 50,
+        "tooSmall": 30,
+        "tooBig": 100,
+        "optimalLabel": "최적 베팅",
+        "cards": [
+          {
+            "emoji": "🃏",
+            "text": "상대를 폴드시켜 팟을 가져온다"
+          },
+          {
+            "emoji": "💰",
+            "text": "상대가 콜하게 만들어 팟을 키운다"
+          }
+        ],
+        "chartStartSec": 16,
+        "blinkStartSec": 26.8,
+        "optimalSubText": "폴드하기엔 아깝고, 콜하기엔 부담스러운 경계선"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#34d399",
+      "audioDuration": 33.56
+    },
+    {
+      "id": 7,
+      "type": "content",
+      "title": "밸류 벳 — 연애 적용",
+      "subtitle": "연락 문제 비교",
+      "narration": "연애에서 흔한 연락 문제로 비교해보겠습니다. 좋은 밸류 벳은 원하는 걸 말하되, 상대가 부담 없이 받아들일 수 있는 크기로 제시하는 겁니다. 관계를 흔들지 않으면서 원하는 걸 얻습니다. 반면 나쁜 밸류 벳은 연락 한 번 때문에 이별 카드를 꺼내는 건 베팅 사이즈가 너무 큰 거죠. 작은 문제를 해결하려다 관계 자체를 흔들어버립니다. 이건 기대값이 낮은 베팅입니다.",
+      "keywords": [],
+      "visual": "value-bet-compare",
+      "visualData": {
+        "good": {
+          "label": "✓ 좋은 밸류 벳",
+          "message": "연락이 좀 더 자주 됐으면 좋겠어.\n하루에 3번이라도.",
+          "summary": "관계를 흔들지 않으면서 원하는 걸 얻는다"
+        },
+        "bad": {
+          "label": "✗ 나쁜 밸류 벳",
+          "message": "이렇게 연락할거면 그냥\n사이를 정리하는 게 낫지 않아?",
+          "summary": "작은 문제를 해결하려다 관계 자체를 흔든다"
+        }
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#34d399",
+      "audioDuration": 23.96
+    },
+    {
+      "id": 8,
+      "type": "content",
+      "title": "블러프",
+      "subtitle": "협상의 가장 극적인 순간",
+      "narration": "마지막으로, 협상에서 가장 극적인 순간입니다. 서로 양보하기 힘든 단 하나의 조건이 남았을 때. 시간이 끌릴수록 내가 불리해지는 상황. 포커에서는 이때 블러프를 선택합니다. 실제 핸드의 에퀴티는 거의 영에 가깝지만, 강력한 베팅으로 상대의 폴드만을 노리는 것이죠.",
+      "keywords": [
+        "블러프",
+        "Fold Equity"
+      ],
+      "visual": "definition",
+      "visualData": {
+        "term": "Bluff",
+        "full": "블러프",
+        "definition": "실제 Equity는 0에 가깝지만\n강력한 베팅으로 상대의 Fold만을 노린다\n단, 상대의 약점을 꿰뚫고 있어야 성공한다",
+        "decorations": [
+          "🎭",
+          "💀",
+          "🎯"
+        ]
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#a78bfa",
+      "audioDuration": 19.96
+    },
+    {
+      "id": 9,
+      "type": "content",
+      "title": "결혼 벼랑끝 전술",
+      "subtitle": "현실의 블러프",
+      "narration": "가장 대표적인 현실의 블러프, 결혼 벼랑 끝 전술입니다. 여자친구가 먼저 꺼냅니다. 이제 취업도 했으니, 우리 집에 가서 인사드리고 결혼 날짜 잡자. 남자친구는 미안해, 나 아직 준비가 안 됐어. 이제 취업해서 너무 바쁘기도 하고, 모아놓은 돈도 없고라며 물러섭니다. 그러자 여자친구가 블러프를 꺼냅니다. 나는 월세방에서 시작해도 상관없어. 같이 벌면 되지. 그리고 나 사실 엄마 친구 소개로 최근에 선봤어. 그쪽에선 내가 맘에 든다며 빨리 결혼해서 유학 같이 가자고 하네. 나랑 결혼할지 말지 이번 주까지 확실하게 정해줘. 이 여자친구는 사실 선을 본 적도 없고 다른 대안도 없습니다. 실제 에퀴티는 영이에요. 하지만 남자친구가 자신을 깊이 사랑하고 절대 놓치고 싶어 하지 않는다는 확신이 있었기 때문에, 다른 남자와의 유학이라는 블러프를 던져 버블 상황으로 몰아넣은 겁니다.",
+      "keywords": [
+        "블러프",
+        "결혼"
+      ],
+      "visual": "bluff-marriage",
+      "visualData": {
+        "messages": [
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "이제 취업도 했으니,\n우리 집에 가서 인사드리고\n결혼 날짜 잡자."
+          },
+          {
+            "speaker": "남",
+            "color": "#3b82f6",
+            "text": "미안해, 나 아직 준비가 안 됐어.\n이제 취업해서 너무 바쁘기도 하고,\n모아놓은 돈도 없고..."
+          },
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "나는 월세방에서 시작해도\n상관없어. 같이 벌면 되지.\n그리고 나 사실... 엄마 친구 소개로\n최근에 선봤어."
+          },
+          {
+            "speaker": "여",
+            "color": "#ec4899",
+            "text": "그쪽에선 내가 맘에 든다며\n빨리 결혼해서 유학 같이 가자고 하네.\n나랑 결혼할지 말지\n이번 주까지 확실하게 정해줘."
+          }
+        ],
+        "messageInterval": 30,
+        "messageDelaysSec": [6, 12, 22, 26],
+        "realEquity": 0,
+        "bluffPower": 90,
+        "condition": "상대가 나를 깊이 사랑한다는 확신",
+        "bluffCard": "다른 남자와의 유학",
+        "result": "버블 상황으로 몰아세움",
+        "revealStartSec": 6
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#0d1b2a",
+      "accentColor": "#f59e0b",
+      "audioDuration": 52.36
+    },
+    {
+      "id": 10,
+      "type": "content",
+      "title": "블러프의 리스크",
+      "narration": "그러나 블러프에는 반드시 리스크가 따릅니다. 만약 남자친구가 예상과 달리 그래, 그럼 헤어지자고 콜을 해버린다면? 선을 본 적도 없고 실제 대안도 없는 여자친구의 패가 그대로 드러나버립니다. 블러프는 무너지고 관계도 함께 끝납니다. 블러프는 상대가 폴드할 가능성이 충분히 높다는 확신이 있을 때만 꺼내야 합니다. 상대를 잘못 읽은 블러프는 폴드 에퀴티를 얻기는커녕, 쌓아온 모든 것을 한순간에 날려버립니다.",
+      "keywords": [
+        "리스크"
+      ],
+      "visual": "bluff-risk",
+      "visualData": {
+        "questionText": "만약 콜을 당한다면?",
+        "bubbleText": "그래, 그럼 헤어지자.",
+        "bubbleColor": "#3b82f6",
+        "collapseText": "패를 보여줘야 하는 순간,\n블러프는 무너지고 관계도 함께 끝난다",
+        "warningTitle": "블러프 실패의 대가",
+        "warningMessage": "상대를 잘못 읽은 블러프는 쌓아온 모든 것을 한순간에 날려버린다"
+      },
+      "transition": "scaleIn",
+      "backgroundColor": "#1a1a2e",
+      "accentColor": "#ef4444",
+      "audioDuration": 30.44
+    },
+    {
+      "id": 11,
+      "type": "content",
+      "title": "오늘의 핵심",
+      "narration": "오늘 세 가지 개념을 화면으로 정리해보겠습니다. 폴드 에퀴티, 밸류 벳, 블러프. 모두 포커 테이블에서 나온 개념이지만, 결국 협상이라는 하나의 원리로 이어집니다. 상대가 내 패를 모를 때 주도권이 생기고, 내가 상대의 패를 꿰뚫을 때 최선의 전략이 나옵니다. 협상은 결국 정보의 게임입니다.",
+      "keywords": [],
+      "visual": "conclusion-cards",
+      "visualData": {
+        "cards": [
+          {
+            "icon": "🎯",
+            "title": "폴드 에퀴티",
+            "description": "먼저 움직이는 자가\n불확실성을 무기로 쓴다"
+          },
+          {
+            "icon": "💰",
+            "title": "밸류 벳",
+            "description": "상대가 받아들일 수 있는 크기로\n제시해야 기댓값이 높아진다"
+          },
+          {
+            "icon": "🎭",
+            "title": "블러프",
+            "description": "강력하지만 상대를 잘못 읽으면\n모든 걸 잃는다"
+          }
+        ],
+        "mainText": "결국 협상은 정보의 게임이다.",
+        "highlightWord": "정보의 게임",
+        "highlightColor": "#f59e0b"
+      },
+      "transition": "slideUp",
+      "backgroundColor": "#0a1628",
+      "accentColor": "#f59e0b",
+      "audioDuration": 22.04
+    },
+    {
+      "id": 99,
+      "type": "outro",
+      "title": "감사합니다",
+      "narration": "오늘의 주제를 기억하시고 다음에 누군가와 협상 테이블에 앉게 된다면, 자신의 패를 먼저 한번 점검해보시길 바랍니다. 다음 영상에서 보고 싶은 주제가 있다면 댓글로 남겨주세요. 감사합니다!",
+      "keywords": [],
+      "visual": "none",
+      "transition": "fadeIn",
+      "backgroundColor": "#0f172a",
+      "accentColor": "#3b82f6",
+      "audioDuration": 14.36
+    }
+  ]
+}

@@ -7,3 +7,7 @@ dist/
 .DS_Store
 Thumbs.db
 nul
+.claude/scheduled_tasks.lock
+remotion_studio.log
+public/audio_backup/
+public/audio_ep2/

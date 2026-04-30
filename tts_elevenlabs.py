@@ -23,7 +23,7 @@ if not API_KEY:
             for _line in _f:
                 if _line.startswith("ELEVENLABS_API_KEY="):
                     API_KEY = _line.split("=", 1)[1].strip()
-VOICE_ID = "4iy2V51J5AfLP6EQCIae"  # Jake
+VOICE_ID = "I2tORKvn2RA6gCEdL7YE"  # Jake
 SCENES_JSON = "src/data/scenes.json"
 OUTPUT_DIR = "public/audio"
 
@@ -82,7 +82,7 @@ def main():
                 "text": narration,
                 "model_id": "eleven_multilingual_v2",
                 "output_format": "mp3_44100_128",
-                "speed": 1.4,
+                "speed": 1.5,
             }
             resp = requests.post(url, headers=headers, json=payload, timeout=60)
             resp.raise_for_status()

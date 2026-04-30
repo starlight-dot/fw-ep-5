@@ -9,10 +9,13 @@ import { fontFamily } from "../../Root";
 
 interface ChartComparisonProps {
   visualData: {
-    left: { label: string; sub?: string; subHighlight?: string; value: number; displayValue?: number; unit?: string; color: string };
-    right: { label: string; sub?: string; subHighlight?: string; value: number; displayValue?: number; unit?: string; color: string };
+    left: { label: string; sub?: string; subHighlight?: string; value: number; displayValue?: number; unit?: string; color: string; icon?: string; pulse?: boolean };
+    right: { label: string; sub?: string; subHighlight?: string; value: number; displayValue?: number; unit?: string; color: string; icon?: string };
     vsText?: string;
     unit?: string;
+    bottomMessage?: string;
+    bottomMessageStartFrame?: number;
+    stampFrame?: number;
   };
   accentColor: string;
 }
@@ -83,6 +86,44 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
   const leftLabel = labelAnim(10);
   const rightLabel = labelAnim(20);
 
+  // Bottom message animation
+  const bmStart = visualData.bottomMessageStartFrame ?? 70;
+  const bmProgress = spring({
+    frame: frame - bmStart,
+    fps,
+    config: { damping: 15, stiffness: 80, mass: 1 },
+  });
+  const bmOpacity = interpolate(bmProgress, [0, 1], [0, 1]);
+  const bmY = interpolate(bmProgress, [0, 1], [20, 0]);
+
+  // Stamp (X / ✓) animation
+  const stampStart = visualData.stampFrame ?? 999;
+  const xStamp = spring({
+    frame: frame - stampStart,
+    fps,
+    config: { damping: 8, stiffness: 200, mass: 1.2 },
+  });
+  const xScale = interpolate(xStamp, [0, 1], [4, 1]);
+  const xOpacity = interpolate(xStamp, [0, 0.3, 1], [0, 1, 1]);
+
+  const checkStamp = spring({
+    frame: frame - (stampStart + 10),
+    fps,
+    config: { damping: 8, stiffness: 200, mass: 1.2 },
+  });
+  const checkScale = interpolate(checkStamp, [0, 1], [4, 1]);
+  const checkOpacity = interpolate(checkStamp, [0, 0.3, 1], [0, 1, 1]);
+
+  // Pulse effect for left side (continuous wobble)
+  const pulseLeft = visualData.left.pulse
+    ? 1 + Math.sin(frame * 0.15) * 0.025
+    : 1;
+
+  // Shake effect for left side (continuous)
+  const shakeX = visualData.left.pulse
+    ? Math.sin(frame * 0.8) * 3
+    : 0;
+
   const renderCircle = (
     color: string,
     fill: number,
@@ -92,6 +133,10 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
     sub: string | undefined,
     subHighlight: string | undefined,
     anim: { opacity: number; y: number },
+    icon?: string,
+    extraScale?: number,
+    extraShakeX?: number,
+    stamp?: { type: "x" | "check"; scale: number; opacity: number },
   ) => {
     const offset = CIRCUMFERENCE * (1 - fill);
     return (
@@ -102,21 +147,50 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
           alignItems: "center",
           gap: 20,
           flex: 1,
+          transform: `scale(${extraScale ?? 1}) translateX(${extraShakeX ?? 0}px)`,
+          position: "relative",
         }}
       >
-        {/* Label (A, B) */}
+        {/* Stamp overlay */}
+        {stamp && stamp.opacity > 0 && (
+          <div
+            style={{
+              position: "absolute",
+              top: 30,
+              left: "50%",
+              transform: `translateX(-50%) scale(${stamp.scale}) rotate(${stamp.type === "x" ? -12 : 12}deg)`,
+              opacity: stamp.opacity,
+              fontSize: 160,
+              fontWeight: 900,
+              color: stamp.type === "x" ? "#ef4444" : "#22c55e",
+              textShadow: stamp.type === "x"
+                ? "0 0 30px rgba(239,68,68,0.6), 0 4px 8px rgba(0,0,0,0.5)"
+                : "0 0 30px rgba(34,197,94,0.6), 0 4px 8px rgba(0,0,0,0.5)",
+              zIndex: 10,
+              pointerEvents: "none" as const,
+              letterSpacing: "0.05em",
+            }}
+          >
+            {stamp.type === "x" ? "✗" : "✓"}
+          </div>
+        )}
+        {/* Icon + Label */}
         <div
           style={{
             fontFamily,
-            fontSize: 72,
+            fontSize: 42,
             fontWeight: 800,
             color,
             textAlign: "center",
             opacity: anim.opacity,
             transform: `translateY(${anim.y}px)`,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
           }}
         >
-          {label}
+          {icon && <span style={{ fontSize: 48 }}>{icon}</span>}
+          <span>{label}</span>
         </div>
 
         {/* Circle */}
@@ -140,6 +214,7 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
               strokeLinecap="round"
               strokeDasharray={CIRCUMFERENCE}
               strokeDashoffset={offset}
+              style={{ filter: `drop-shadow(0 0 12px ${color}66)` }}
             />
           </svg>
           <div
@@ -172,9 +247,9 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
           <div
             style={{
               fontFamily,
-              fontSize: 52,
+              fontSize: 38,
               fontWeight: 700,
-              color: "rgba(255,255,255,0.8)",
+              color: "#ffffff",
               textAlign: "center",
               opacity: anim.opacity,
             }}
@@ -196,48 +271,85 @@ export const ChartComparison: React.FC<ChartComparisonProps> = ({
     <div
       style={{
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         width: "100%",
         height: "100%",
-        gap: 60,
         padding: "20px 80px",
       }}
     >
-      {renderCircle(
-        visualData.left.color,
-        leftFill,
-        leftCount,
-        leftUnit,
-        visualData.left.label,
-        visualData.left.sub,
-        visualData.left.subHighlight,
-        leftLabel,
-      )}
-
-      {/* VS text */}
       <div
         style={{
-          fontFamily,
-          fontSize: 96,
-          fontWeight: 800,
-          color: "rgba(255,255,255,0.9)",
-          transform: `scale(${vsScale})`,
-          letterSpacing: "0.1em",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          gap: 60,
         }}
       >
-        {visualData.vsText || "VS"}
+        {renderCircle(
+          visualData.left.color,
+          leftFill,
+          leftCount,
+          leftUnit,
+          visualData.left.label,
+          visualData.left.sub,
+          visualData.left.subHighlight,
+          leftLabel,
+          visualData.left.icon,
+          pulseLeft,
+          shakeX,
+          visualData.stampFrame ? { type: "x", scale: xScale, opacity: xOpacity } : undefined,
+        )}
+
+        {/* VS text */}
+        <div
+          style={{
+            fontFamily,
+            fontSize: 96,
+            fontWeight: 800,
+            color: "rgba(255,255,255,0.9)",
+            transform: `scale(${vsScale})`,
+            letterSpacing: "0.1em",
+          }}
+        >
+          {visualData.vsText || "VS"}
+        </div>
+
+        {renderCircle(
+          visualData.right.color,
+          rightFill,
+          rightCount,
+          rightUnit,
+          visualData.right.label,
+          visualData.right.sub,
+          visualData.right.subHighlight,
+          rightLabel,
+          visualData.right.icon,
+          undefined,
+          undefined,
+          visualData.stampFrame ? { type: "check", scale: checkScale, opacity: checkOpacity } : undefined,
+        )}
       </div>
 
-      {renderCircle(
-        visualData.right.color,
-        rightFill,
-        rightCount,
-        rightUnit,
-        visualData.right.label,
-        visualData.right.sub,
-        visualData.right.subHighlight,
-        rightLabel,
+      {visualData.bottomMessage && (
+        <div
+          style={{
+            fontFamily,
+            fontSize: 44,
+            fontWeight: 700,
+            color: "rgba(255,255,255,0.9)",
+            textAlign: "center",
+            marginTop: 50,
+            opacity: bmOpacity,
+            transform: `translateY(${bmY}px)`,
+            textShadow: `0 0 30px ${accentColor}66`,
+            letterSpacing: "0.02em",
+          }}
+        >
+          {visualData.bottomMessage}
+        </div>
       )}
     </div>
   );

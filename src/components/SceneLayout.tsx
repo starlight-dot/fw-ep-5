@@ -6,6 +6,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Background } from "./Background";
+import { fontFamily } from "../Root";
 
 interface SceneLayoutProps {
   backgroundColor: string;
@@ -35,18 +36,30 @@ export const SceneLayout: React.FC<SceneLayoutProps> = ({
       <Background backgroundColor={backgroundColor} accentColor={accentColor} />
       <AbsoluteFill>{children}</AbsoluteFill>
 
-      {/* Progress bar */}
+      {/* Progress bar with gradient + glowing dot */}
       <div
         style={{
           position: "absolute",
           bottom: 0,
           left: 0,
           width: `${progress}%`,
-          height: 4,
-          backgroundColor: accentColor,
-          opacity: 0.8,
+          height: 6,
+          background: `linear-gradient(90deg, ${accentColor}88, ${accentColor}, ${accentColor}cc)`,
         }}
-      />
+      >
+        <div
+          style={{
+            position: "absolute",
+            right: 0,
+            top: -3,
+            width: 12,
+            height: 12,
+            borderRadius: "50%",
+            backgroundColor: accentColor,
+            boxShadow: `0 0 12px ${accentColor}`,
+          }}
+        />
+      </div>
 
       {/* Scene counter pill */}
       {sceneIndex !== undefined && totalScenes !== undefined && (
@@ -55,17 +68,19 @@ export const SceneLayout: React.FC<SceneLayoutProps> = ({
             position: "absolute",
             top: 30,
             right: 30,
-            padding: "6px 16px",
+            padding: "10px 22px",
             borderRadius: 20,
-            backgroundColor: "rgba(255,255,255,0.1)",
-            backdropFilter: "blur(10px)",
+            background: "rgba(255,255,255,0.06)",
+            border: "1px solid rgba(255,255,255,0.12)",
+            backdropFilter: "blur(12px)",
             color: "rgba(255,255,255,0.6)",
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: 600,
+            fontFamily,
             letterSpacing: 1,
           }}
         >
-          {sceneIndex} / {totalScenes}
+          <span style={{ color: accentColor }}>{sceneIndex}</span> / {totalScenes}
         </div>
       )}
     </AbsoluteFill>
