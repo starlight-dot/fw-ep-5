@@ -5,6 +5,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
   interpolate,
+  spring,
+  staticFile,
 } from "remotion";
 import { SceneLayout } from "./SceneLayout";
 import { StaggeredTitle, KeywordBadge } from "./AnimatedText";
@@ -28,6 +30,15 @@ import { Definition } from "./visuals/Definition";
 import { ChartBar } from "./visuals/ChartBar";
 import { ProsCons } from "./visuals/ProsCons";
 import { CauseEffect } from "./visuals/CauseEffect";
+import { PortraitCompare } from "./visuals/PortraitCompare";
+import { PokerPush } from "./visuals/PokerPush";
+import { DeadRun } from "./visuals/DeadRun";
+import { MentalVsSystem } from "./visuals/MentalVsSystem";
+import { SystemChecklist } from "./visuals/SystemChecklist";
+import { FeelingVsSystem } from "./visuals/FeelingVsSystem";
+import { CareerChecklist } from "./visuals/CareerChecklist";
+import { WillVsRoutine } from "./visuals/WillVsRoutine";
+import { Conclusion } from "./visuals/Conclusion";
 
 interface ContentSceneProps {
   scene: Scene;
@@ -53,6 +64,15 @@ const LAYOUT_B_VISUALS = [
   "chart-bar",
   "pros-cons",
   "cause-effect",
+  "portrait-compare",
+  "poker-push",
+  "dead-run",
+  "mental-vs-system",
+  "system-checklist",
+  "feeling-vs-system",
+  "career-checklist",
+  "will-vs-routine",
+  "conclusion",
 ];
 
 function VisualRenderer({
@@ -99,6 +119,24 @@ function VisualRenderer({
       return <ProsCons visualData={visualData} accentColor={accentColor} />;
     case "cause-effect":
       return <CauseEffect visualData={visualData} accentColor={accentColor} />;
+    case "portrait-compare":
+      return <PortraitCompare visualData={visualData} accentColor={accentColor} />;
+    case "poker-push":
+      return <PokerPush visualData={visualData} accentColor={accentColor} />;
+    case "dead-run":
+      return <DeadRun visualData={visualData} accentColor={accentColor} />;
+    case "mental-vs-system":
+      return <MentalVsSystem visualData={visualData} accentColor={accentColor} />;
+    case "system-checklist":
+      return <SystemChecklist visualData={visualData} accentColor={accentColor} />;
+    case "feeling-vs-system":
+      return <FeelingVsSystem visualData={visualData} accentColor={accentColor} />;
+    case "career-checklist":
+      return <CareerChecklist visualData={visualData} accentColor={accentColor} />;
+    case "will-vs-routine":
+      return <WillVsRoutine visualData={visualData} accentColor={accentColor} />;
+    case "conclusion":
+      return <Conclusion visualData={visualData} accentColor={accentColor} />;
     default:
       return null;
   }
@@ -109,8 +147,17 @@ export const ContentScene: React.FC<ContentSceneProps> = ({
   sceneIndex,
   totalScenes,
 }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const isLayoutB = LAYOUT_B_VISUALS.includes(scene.visual);
+  const isLayoutB = LAYOUT_B_VISUALS.includes(scene.visual) || scene.visual === "none";
+  const bgImage = scene.visualData?.backgroundImage;
+
+  const bgImgProgress = spring({
+    frame: frame - 2,
+    fps,
+    config: { damping: 15, stiffness: 60, mass: 1.2 },
+  });
+  const bgImgOpacity = interpolate(bgImgProgress, [0, 1], [0, 0.4]);
 
   return (
     <SceneLayout
@@ -119,6 +166,32 @@ export const ContentScene: React.FC<ContentSceneProps> = ({
       sceneIndex={sceneIndex}
       totalScenes={totalScenes}
     >
+      {bgImage && (
+        <AbsoluteFill>
+          <img
+            src={staticFile(bgImage)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+              opacity: bgImgOpacity,
+              transform: "scale(1.35)",
+              backgroundColor: scene.backgroundColor,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: `linear-gradient(180deg, ${scene.backgroundColor}aa 0%, ${scene.backgroundColor}dd 100%)`,
+            }}
+          />
+        </AbsoluteFill>
+      )}
       {isLayoutB ? (
         <LayoutB scene={scene} fps={fps} />
       ) : (
@@ -177,13 +250,20 @@ function LayoutA({ scene, fps }: { scene: Scene; fps: number }) {
   );
 }
 
-function FadeInTitle({ title, accentColor }: { title: string; accentColor: string }) {
+function FadeInTitle({ title, subtitle, accentColor, centered, titleAccent }: { title: string; subtitle?: string; accentColor: string; centered?: boolean; titleAccent?: string }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const opacity = interpolate(frame, [10, 10 + fps * 1.2], [0, 1], {
     extrapolateRight: "clamp",
   });
   const translateY = interpolate(frame, [10, 10 + fps * 1.2], [18, 0], {
+    extrapolateRight: "clamp",
+  });
+
+  const subOpacity = interpolate(frame, [20, 20 + fps * 1.2], [0, 1], {
+    extrapolateRight: "clamp",
+  });
+  const subTranslateY = interpolate(frame, [20, 20 + fps * 1.2], [12, 0], {
     extrapolateRight: "clamp",
   });
 
@@ -194,62 +274,109 @@ function FadeInTitle({ title, accentColor }: { title: string; accentColor: strin
         top: 0,
         left: 0,
         right: 0,
-        height: "24%",
+        height: centered ? "100%" : subtitle ? "32%" : "22%",
         display: "flex",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        padding: "0 100px 10px 100px",
-        opacity,
-        transform: `translateY(${translateY}px)`,
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: centered ? "center" : "flex-end",
+        padding: centered ? "0 100px" : "0 100px 10px 100px",
       }}
     >
       <div
         style={{
           fontFamily,
-          fontSize: 58,
+          fontSize: centered ? 78 : 58,
           fontWeight: 700,
           color: "white",
           textAlign: "center",
           letterSpacing: "-0.02em",
-          textShadow: `0 0 40px ${accentColor}44`,
+          textShadow: centered ? `0 0 40px ${accentColor}66, 0 4px 12px rgba(0,0,0,0.7)` : `0 0 40px ${accentColor}44`,
+          opacity,
+          transform: `translateY(${translateY}px)`,
         }}
       >
-        {title}
+        {titleAccent && title.includes(titleAccent)
+          ? <>
+              {title.split(titleAccent)[0]}
+              <span style={{ color: accentColor }}>{titleAccent}</span>
+              {title.split(titleAccent)[1]}
+            </>
+          : title}
       </div>
+      {subtitle && (
+        <div
+          style={{
+            fontFamily,
+            fontSize: centered ? 36 : 34,
+            fontWeight: 600,
+            color: "#e8b84a",
+            textAlign: "center",
+            marginTop: centered ? 50 : 16,
+            lineHeight: 1.6,
+            opacity: subOpacity,
+            transform: `translateY(${subTranslateY}px)`,
+            textShadow: "0 2px 8px rgba(0,0,0,0.5)",
+          }}
+        >
+          {subtitle.startsWith('"') || subtitle.startsWith('\u201C') ? (
+            <div style={{ position: "relative", display: "inline-block" }}>
+              <span style={{ fontSize: 160, fontWeight: 800, color: "#e8b84a", position: "absolute", top: -80, left: -60, lineHeight: 1 }}>{"\u201C"}</span>
+              <span style={{ fontSize: 84, fontWeight: 800, color: "#ffffff", position: "relative", zIndex: 1, whiteSpace: "nowrap" }}>
+                {subtitle.replace(/^[""\u201C]+|[""\u201D]+$/g, "")}
+              </span>
+              <span style={{ fontSize: 160, fontWeight: 800, color: "#e8b84a", position: "absolute", bottom: -100, right: -60, lineHeight: 1 }}>{"\u201D"}</span>
+            </div>
+          ) : (
+            subtitle.split("\n").map((line, i) => (
+              <div key={i}>{line}</div>
+            ))
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
 function LayoutB({ scene, fps }: { scene: Scene; fps: number }) {
+  const isNoVisual = scene.visual === "none";
+
   return (
     <AbsoluteFill>
       {/* Top title bar - centered fade in */}
-      {scene.title && (
-        <FadeInTitle title={scene.title} accentColor={scene.accentColor} />
+      {(scene.title || scene.subtitle) && (
+        <FadeInTitle
+          title={scene.title}
+          subtitle={scene.subtitle}
+          accentColor={scene.accentColor}
+          centered={isNoVisual}
+          titleAccent={scene.visualData?.titleAccent}
+        />
       )}
 
       {/* Center visual */}
-      <div
-        style={{
-          position: "absolute",
-          top: scene.title ? "20%" : "5%",
-          left: 0,
-          right: 0,
-          bottom: "12%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "20px 60px",
-        }}
-      >
-        <Sequence from={8}>
-          <VisualRenderer
-            visual={scene.visual}
-            visualData={scene.visualData}
-            accentColor={scene.accentColor}
-          />
-        </Sequence>
-      </div>
+      {!isNoVisual && (
+        <div
+          style={{
+            position: "absolute",
+            top: scene.subtitle ? "32%" : scene.title ? "18%" : "5%",
+            left: 0,
+            right: 0,
+            bottom: "12%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px 60px",
+          }}
+        >
+          <Sequence from={8}>
+            <VisualRenderer
+              visual={scene.visual}
+              visualData={scene.visualData}
+              accentColor={scene.accentColor}
+            />
+          </Sequence>
+        </div>
+      )}
 
     </AbsoluteFill>
   );

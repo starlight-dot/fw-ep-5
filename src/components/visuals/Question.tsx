@@ -28,6 +28,20 @@ export const Question: React.FC<QuestionProps> = ({ visualData, accentColor }) =
   });
   const iconScale = interpolate(iconBounce, [0, 1], [0, 1]);
 
+  // 텍스트 다 나온 후 3회 커졌다 작아졌다
+  const totalChars = visualData.question.length;
+  const textDoneFrame = 20 + Math.ceil(totalChars / 1.2) + 10;
+  const pulse1 = spring({ frame: frame - textDoneFrame, fps, config: { damping: 6, stiffness: 150, mass: 1 } });
+  const pulse2 = spring({ frame: frame - (textDoneFrame + 12), fps, config: { damping: 6, stiffness: 150, mass: 1 } });
+  const pulse3 = spring({ frame: frame - (textDoneFrame + 24), fps, config: { damping: 6, stiffness: 150, mass: 1 } });
+  const pulseScale = frame >= textDoneFrame
+    ? 1 + 0.12 * (
+        Math.sin(pulse1 * Math.PI) +
+        Math.sin(pulse2 * Math.PI) +
+        Math.sin(pulse3 * Math.PI)
+      )
+    : 1;
+
   const lines = visualData.question.split("\n");
 
   // subLabel fade in
@@ -61,10 +75,11 @@ export const Question: React.FC<QuestionProps> = ({ visualData, accentColor }) =
       <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
         <div
           style={{
-            fontSize: 170,
+            fontSize: 220,
             fontWeight: 800,
             color: accentColor,
-            transform: `scale(${iconScale})`,
+            transform: `scale(${iconScale * pulseScale})`,
+            textShadow: `0 0 30px ${accentColor}44, 0 0 60px ${accentColor}22`,
             fontFamily,
             lineHeight: 1,
           }}

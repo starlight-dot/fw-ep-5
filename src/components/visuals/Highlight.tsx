@@ -23,6 +23,7 @@ interface HighlightProps {
     secondDelay?: number;
     badge?: string;
     decorations?: string[];
+    backgroundImage?: string;
   };
   accentColor: string;
 }

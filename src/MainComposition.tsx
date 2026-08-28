@@ -1,5 +1,5 @@
 import React from "react";
-import { useVideoConfig } from "remotion";
+import { Audio, staticFile, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
@@ -53,13 +53,14 @@ export const MainComposition: React.FC<CompositionProps> = ({ scenes }) => {
   return (
     <TransitionSeries>
       {scenes.map((scene, i) => {
-        const buffer = scene.type === "intro" ? 1.0 : 0.6;
+        const buffer = 0.3;
         const duration = Math.ceil(((scene.audioDuration || 4) + buffer) * fps);
 
         return (
           <React.Fragment key={scene.id}>
             <TransitionSeries.Sequence durationInFrames={duration}>
               {renderScene(scene, scenes.length)}
+              <Audio src={staticFile(`audio/scene_${scene.id}.wav`)} volume={1} />
             </TransitionSeries.Sequence>
             {i < scenes.length - 1 && (
               <TransitionSeries.Transition
